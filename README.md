@@ -15,8 +15,13 @@ projects/classcollect/     ClassCollect source code (project one)
 ```
 
 The website is plain HTML and CSS with no build step: open `index.html` in a
-browser, or serve the folder with any static host (GitHub Pages, Netlify,
-Cloudflare Pages).
+browser to try it.
+
+**Live site:** https://ufwahmzd.github.io/elevatelabs/
+
+Every push to `main` deploys the website to GitHub Pages
+(`.github/workflows/pages.yml`). Only `index.html`, `css/`, `img/` and `work/`
+are published; the project source code in `projects/` is not.
 
 ## Projects
 
