@@ -4,184 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elevate Labs</title>
-<meta name="claude:search" content="Website for Elevate Labs, a small AI and software agency that builds AI agents, automations and custom web apps for businesses. Shows services, how a project runs, and its first project ClassCollect, a bilingual management platform for training centers. Stone and black studio layout with a brick red accent and a contact section with WhatsApp and email and a project brief that opens in WhatsApp.">
-<meta name="description" content="Elevate Labs builds AI agents, automations and custom software for businesses in Egypt and the region. First project: ClassCollect.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%23c8371e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Home page of Elevate Labs, an AI and software agency that builds AI assistants, automations, custom web apps and dashboards. Dark studio design with big headlines, a glowing hero, rounded media cards and a featured project, ClassCollect. Links to separate services, work, process and contact pages.">
+<meta name="description" content="Elevate Labs builds AI agents, automations and custom software for growing businesses, in Arabic and English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d2ff3a'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%230b0b0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body data-page="home">
+<div id="nav"></div>
 
-<header class="top band" style="padding-block:0">
-  <div class="in">
-    <a class="brand" href="#top" aria-label="Elevate Labs home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 22h16M11 17l5-6 5 6" fill="none" stroke="#c8371e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Elevate Labs
-    </a>
-    <nav class="links" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a class="cta" href="#contact">Start a project</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-
-<section class="band hero">
-  <div class="in">
-    <div>
-      <h1>AI agents and software that run the busy part of your business</h1>
-      <p class="lead">Elevate Labs designs and builds AI assistants, automations and custom web apps for small and growing businesses, in Arabic and English.</p>
-      <div class="row">
-        <a class="btn primary" href="#contact">Start a project</a>
-        <a class="btn" href="work/classcollect.html">See our first project</a>
-      </div>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="pill"><b>New</b> Project one, ClassCollect, is live</span>
+    <h1>AI that runs the busy part of your business</h1>
+    <p class="lead">We design and build AI assistants, automations and custom web apps for growing businesses, in Arabic and English.</p>
+    <div class="row">
+      <a class="btn primary" href="contact.html">Start a project</a>
+      <a class="btn" href="work/classcollect.html">See ClassCollect</a>
     </div>
-    <div class="stage">
-      <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><span>ClassCollect · Dashboard</span></div>
+    <div class="showcase">
+      <div class="frame">
+        <div class="top"><i></i><i></i><i></i><span>ClassCollect · Dashboard</span></div>
         <img src="img/classcollect/dashboard.jpg" alt="ClassCollect dashboard with students, revenue chart and upcoming classes" width="2160" height="1350">
       </div>
       <div class="phone"><img src="img/classcollect/phone-portal.jpg" alt="ClassCollect student portal on a phone" width="1170" height="2080"></div>
-      <span class="tagline">Built by Elevate Labs</span>
+      <div class="float-tag"><div><b>3,200</b>students in the load test</div></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="services">
-  <div class="in">
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section>
+  <div class="wrap">
     <div class="head">
       <h2>What we build</h2>
-      <p>Each engagement ends with working software you own, documentation, and a handover your team can run with.</p>
+      <p>Working software you own, with documentation and a handover your team can run with.</p>
     </div>
-    <table class="ledger stack">
-      <thead><tr><th>Service</th><th>What you get</th><th>Good for</th></tr></thead>
-      <tbody id="svc"></tbody>
-    </table>
+    <div class="grid" id="svc"></div>
   </div>
 </section>
 
-<section class="band deep" id="work">
-  <div class="in">
+<section style="padding-top:0">
+  <div class="wrap">
     <div class="head">
-      <h2>Project one: ClassCollect</h2>
-      <p>A management platform for training centers in Egypt, built from the first sketch to a live, installable app.</p>
+      <h2>Selected work</h2>
+      <a class="btn" href="work.html">All work</a>
     </div>
-    <div class="feature">
-      <div class="browser" style="border-color:#3a3530">
-        <div class="bar" style="border-color:#3a3530"><i></i><i></i><i></i><span>ClassCollect · لوحة التحكم</span></div>
-        <img src="img/classcollect/dashboard-ar.jpg" alt="ClassCollect dashboard in Arabic with a right-to-left layout" width="2160" height="1350" loading="lazy">
+    <div class="bento">
+      <a class="media b-lg" href="work/classcollect.html">
+        <img src="img/classcollect/dashboard-ar.jpg" alt="" loading="lazy" width="2160" height="1350">
+        <span class="tag">Case study</span>
+        <div class="cap"><h3>ClassCollect</h3><p>Management platform for training centers: students, fees, attendance, in Arabic and English.</p></div>
+      </a>
+      <a class="media b-md" href="work/classcollect.html">
+        <img src="img/classcollect/portal-courses.jpg" alt="" loading="lazy" width="2160" height="1350">
+        <div class="cap"><h3>Student portal</h3><p>Balances, receipts and InstaPay</p></div>
+      </a>
+      <a class="media b-md" href="work/classcollect.html">
+        <img src="img/classcollect/reports.jpg" alt="" loading="lazy" width="2160" height="1350">
+        <div class="cap"><h3>Reports</h3><p>Course profitability and revenue</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div><b>0.2 s</b><span>to open a ClassCollect page on a phone-speed processor</span></div>
+      <div><b>3,556</b><span>QR check-ins at the same moment, no errors</span></div>
+      <div><b>2</b><span>languages in every build: Arabic and English</span></div>
+      <div><b>Week 2</b><span>you click through a working prototype</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Tell us what slows you down</h2>
+      <p class="lead">Send a few lines on WhatsApp. We reply with a scope, a timeline and a fixed price.</p>
+      <div class="row">
+        <a class="btn primary" href="contact.html">Start a project</a>
+        <a class="btn" href="https://wa.me/201098791949" rel="noopener">Chat on WhatsApp</a>
       </div>
-      <div>
-        <h3 style="font-size:24px;margin-bottom:12px">Students, courses, attendance and fees in one place</h3>
-        <p class="lead" style="font-size:17px">One system for a center's staff, instructors and students: enrollments, installments, QR attendance, InstaPay payments and receipts, priced in EGP, in Arabic and English.</p>
-        <div class="chips"><span>SaaS</span><span>Arabic RTL</span><span>Supabase</span><span>InstaPay</span><span>PWA</span></div>
-        <div class="row">
-          <a class="btn primary" href="work/classcollect.html">Read the case study</a>
-          <a class="btn" href="https://ufwahmzd.github.io/Classcollect/" rel="noopener">Open live demo</a>
-        </div>
-        <div class="facts">
-          <div><b>3,200</b><span>students in the load test</span></div>
-          <div><b>0.2 s</b><span>page open on a phone-speed CPU</span></div>
-          <div><b>4</b><span>apps: staff, instructor, student, admin</span></div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
-
-<section class="band" id="process">
-  <div class="in">
-    <div class="head">
-      <h2>How a project runs</h2>
-      <p>Short, fixed steps with something you can click at the end of each one.</p>
-    </div>
-    <ol class="steps" id="steps"></ol>
-  </div>
-</section>
-
-<section class="band" id="contact" style="background:var(--panel)">
-  <div class="in contact">
-    <div>
-      <h2 style="margin-bottom:16px">Tell us what slows you down</h2>
-      <p class="lead">Message us on WhatsApp, or fill in the brief and send it in one tap. We reply with a scope, a timeline and a fixed price.</p>
-      <ul class="reach">
-        <li><span class="muted small">WhatsApp</span><a class="btn primary" href="https://wa.me/201098791949?text=Hi%20Elevate%20Labs%2C%20I%27d%20like%20to%20talk%20about%20a%20project." rel="noopener">Chat on WhatsApp</a><b>+20 109 879 1949</b></li>
-        <li><span class="muted small">Email</span><a href="mailto:ufwahmzd@gmail.com"><b>ufwahmzd@gmail.com</b></a></li>
-        <li><span class="muted small">Past work</span><a href="https://github.com/ufwahmzd"><b>github.com/ufwahmzd</b></a></li>
-      </ul>
-    </div>
-    <form class="brief" id="brief" style="background:var(--bg)">
-      <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
-      <label>Business<input id="f-biz" name="business" autocomplete="organization"></label>
-      <label class="full">What do you need?
-        <select id="f-type" name="type">
-          <option>AI assistant or chatbot</option>
-          <option>Automation of a manual process</option>
-          <option>Custom web app or SaaS</option>
-          <option>Dashboard and reports</option>
-          <option>Not sure yet</option>
-        </select>
-      </label>
-      <label class="full">The problem, in a few lines<textarea id="f-msg" name="message" placeholder="We take fees in cash and lose track of who still owes us…"></textarea></label>
-      <div class="full row"><button class="btn primary" type="submit">Send on WhatsApp</button><button class="btn" type="button" id="f-copy">Copy instead</button><span class="muted small" id="f-note" role="status"></span></div>
-      <div class="out" id="f-out"></div>
-    </form>
-  </div>
-</section>
-
 </main>
 
-<footer class="site band" style="padding-block:28px">
-  <div class="in">
-    <span><b>Elevate Labs</b> · AI agents, automation and custom software</span>
-    <span class="muted">© 2026 Elevate Labs</span>
-  </div>
-</footer>
+<div id="foot"></div>
 
+<script src="js/layout.js" data-base=""></script>
+<script src="js/data.js"></script>
 <script>
 {
-  const SVC = [
-    ["AI assistants", "A chatbot or WhatsApp assistant trained on your own documents, prices and policies, with a hand-off to a person.", "Answering the same customer questions all day"],
-    ["Workflow automation", "Agents that read emails, forms and spreadsheets, then update your systems and send the reminders.", "Data entry, follow-ups, invoice chasing"],
-    ["Custom web apps and SaaS", "A secure, bilingual web app with accounts, roles, payments and reports, installable on phones.", "Running a business on notebooks and Excel"],
-    ["Dashboards and reporting", "Live numbers from your own data: revenue, balances, profitability and the reports your accountant asks for.", "Owners who decide from gut feel"],
-  ];
-  const STEPS = [
-    ["Week 1", "Discovery", "We sit with the people doing the work and map where time and money leak."],
-    ["Week 2", "Prototype", "A clickable version with your real terms, in Arabic and English."],
-    ["Weeks 3–6", "Build", "Weekly releases you can try, with security and data rules built in from day one."],
-    ["Launch", "Handover", "Training, documentation and a support plan. You own the code and the data."],
-  ];
-  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById("svc").innerHTML = SVC.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
-  document.getElementById("steps").innerHTML = STEPS.map(([w,h,p]) => `<li><span class="wk">${esc(w)}</span><h3>${esc(h)}</h3><p class="muted">${esc(p)}</p></li>`).join("");
-
-  const form = document.getElementById("brief"), out = document.getElementById("f-out"), note = document.getElementById("f-note");
-  const val = id => document.getElementById(id).value.trim();
-  const WA = "201098791949";
-  const brief = () => `Project brief for Elevate Labs\nName: ${val("f-name")}\nBusiness: ${val("f-biz") || "-"}\nNeed: ${val("f-type")}\n\n${val("f-msg") || "-"}`;
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const url = `https://wa.me/${WA}?text=${encodeURIComponent(brief())}`;
-    note.textContent = "Opening WhatsApp…";
-    const w = window.open(url, "_blank");
-    if (w) w.opener = null; else location.href = url;
-  });
-  document.getElementById("f-copy").addEventListener("click", async () => {
-    if (!form.reportValidity()) return;
-    const text = brief();
-    out.textContent = text; out.classList.add("on");
-    try { await navigator.clipboard.writeText(text); note.textContent = "Copied. Paste it into WhatsApp or an email to us."; }
-    catch { note.textContent = "Select the text below and copy it."; }
-  });
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("svc").innerHTML = SERVICES.map(s =>
+    `<a class="card" href="services.html#${s.id}"><span class="ico">${ICONS[s.icon]}</span><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="more">Learn more →</span></a>`).join("");
+  const words = ["AI assistants","WhatsApp bots","Workflow automation","Custom web apps","SaaS platforms","Dashboards","Arabic and English","Payments and receipts"];
+  document.getElementById("tick").innerHTML = [...words, ...words].map(w => `<span>${esc(w)}</span>`).join("");
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

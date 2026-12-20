@@ -3,96 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClassCollect case study</title>
-<meta name="claude:search" content="Case study page from Elevate Labs about ClassCollect, a bilingual Arabic and English management platform for training centers in Egypt. Covers the problem, what was built for staff, instructors and students, payments with InstaPay, security, performance tests and the tech stack, with a screenshot gallery. Stone and black layout with a brick red accent.">
-<meta name="description" content="How Elevate Labs built ClassCollect, a management platform for training centers: students, courses, attendance, payments and installments in Arabic and English.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%23c8371e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d2ff3a'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%230b0b0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<title>ClassCollect case study</title>
+<meta name="claude:search" content="Case study page from Elevate Labs about ClassCollect, a bilingual Arabic and English management platform for training centers in Egypt. Covers the problem, the four user roles, money logic, security, load-test results and the tech stack, with a screenshot gallery. Dark design with rounded media cards and a bright accent.">
+<meta name="description" content="How Elevate Labs built ClassCollect, a management platform for training centers: students, courses, attendance, payments and installments in Arabic and English.">
 <link rel="stylesheet" href="../css/site.css">
 </head>
-<body>
-
-<header class="top band" style="padding-block:0">
-  <div class="in">
-    <a class="brand" href="../index.html" aria-label="Elevate Labs home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 22h16M11 17l5-6 5 6" fill="none" stroke="#c8371e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Elevate Labs
-    </a>
-    <nav class="links" aria-label="Main">
-      <a href="../index.html#services">Services</a>
-      <a href="../index.html#work">Work</a>
-      <a class="cta" href="../index.html#contact">Start a project</a>
-    </nav>
-  </div>
-</header>
+<body data-page="work">
+<div id="nav"></div>
 
 <main>
-
-<section class="band hero">
-  <div class="in">
-    <div>
-      <a class="crumb" href="../index.html#work">← All work</a>
-      <h1>ClassCollect: running a training center from one screen</h1>
-      <p class="lead" style="margin-top:20px">A management platform for training centers in Egypt. Students, courses, attendance, payments and installments, in Arabic and English, priced in EGP, and installable as an app on any phone.</p>
-      <div class="row" style="margin-top:28px">
-        <a class="btn primary" href="https://ufwahmzd.github.io/Classcollect/" rel="noopener">Open live demo</a>
-        <a class="btn" href="https://github.com/ufwahmzd/Classcollect" rel="noopener">Source on GitHub</a>
-      </div>
-      <p class="muted small" style="margin-top:14px">The demo opens a fictional center, “Nile Bridge Training Academy”, with one-click sign-in for staff and for a student.</p>
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <a class="pill" href="../work.html" style="text-decoration:none"><b>Project 01</b> ← All work</a>
+    <h1 style="max-width:16ch">ClassCollect runs a training center from one screen</h1>
+    <p class="lead">Students, courses, attendance, payments and installments for training centers in Egypt. Arabic and English, priced in EGP, installable on any phone.</p>
+    <div class="row">
+      <a class="btn primary" href="https://ufwahmzd.github.io/Classcollect/" rel="noopener">Open live demo</a>
+      <a class="btn" href="https://github.com/ufwahmzd/Classcollect" rel="noopener">Source on GitHub</a>
     </div>
-    <div class="stage">
-      <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><span>ClassCollect · Student profile</span></div>
+    <p class="muted small" style="margin-top:14px">The demo opens a fictional center, “Nile Bridge Training Academy”, with one-click sign-in for staff and for a student.</p>
+    <div class="showcase">
+      <div class="frame">
+        <div class="top"><i></i><i></i><i></i><span>ClassCollect · Student profile</span></div>
         <img src="../img/classcollect/student-installments.jpg" alt="Student profile with fees, balance and installments marked paid, overdue or upcoming" width="2160" height="1350">
       </div>
       <div class="phone"><img src="../img/classcollect/phone-dashboard-ar.jpg" alt="Arabic dashboard on a phone" width="1170" height="2080"></div>
     </div>
   </div>
-  <div class="in">
-    <dl class="kv">
+</section>
+
+<section style="padding-block:24px 0">
+  <div class="wrap">
+    <dl class="meta" style="margin-top:0">
       <div><dt>Client</dt><dd>Training centers, Egypt</dd></div>
       <div><dt>Type</dt><dd>SaaS web app (PWA)</dd></div>
       <div><dt>Languages</dt><dd>Arabic (RTL) and English</dd></div>
-      <div><dt>Status</dt><dd>Live, subscription plans</dd></div>
+      <div><dt>Status</dt><dd>Live, with subscription plans</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="in">
-
+<section>
+  <div class="wrap">
     <div class="split">
       <div>
         <h2>The problem</h2>
         <p class="muted">Centers sell courses on installments, collect cash, InstaPay and wallet transfers, and run several groups per course. Knowing who owes what, who attended, and what each instructor earned meant stitching together spreadsheets, receipts and chat threads.</p>
       </div>
-      <figure class="shot" style="margin:0">
-        <img src="../img/classcollect/payments.jpg" alt="Payments page with filters, totals and receipt numbers" width="2160" height="1350" loading="lazy">
-        <figcaption>Every payment gets a receipt number that is never reused; filters, totals and CSV export.</figcaption>
-      </figure>
+      <figure class="shot"><img src="../img/classcollect/payments.jpg" alt="Payments page with filters, totals and receipt numbers" width="2160" height="1350" loading="lazy"><figcaption>Every payment gets a receipt number that is never reused; filters, totals and CSV export.</figcaption></figure>
     </div>
 
-    <div class="split">
-      <div>
-        <h2>What we built</h2>
-        <p class="muted">Four views on the same data, each showing only what that person should see.</p>
-        <div class="stackbar" id="roles"></div>
-      </div>
-      <div class="pair">
-        <figure class="shot" style="margin:0">
-          <img src="../img/classcollect/attendance.jpg" alt="Taking attendance: present, late or absent for each student" width="2160" height="1350" loading="lazy">
-          <figcaption>Attendance by group and session, plus QR check-in that changes every 20 seconds.</figcaption>
-        </figure>
-        <figure class="shot" style="margin:0">
-          <img src="../img/classcollect/receipt-ar-1.jpg" alt="Arabic cash receipt with amount paid and remaining balance" width="640" height="905" loading="lazy">
-          <figcaption>Printable receipts in Arabic or English.</figcaption>
-        </figure>
-      </div>
+    <div style="padding-block:clamp(28px,4vw,56px)">
+      <div class="head"><h2>Four apps on the same data</h2><p>Each person sees only what they should, enforced by the database.</p></div>
+      <div class="grid" id="roles"></div>
     </div>
 
-    <div class="split">
+    <div class="split flip">
       <div>
         <h2>Money logic an accountant would sign</h2>
         <p class="muted">The finance rules come straight from the accounting a center actually does.</p>
@@ -104,13 +74,25 @@
           <li>InstaPay transfers reported by students are approved or rejected by staff; the server refuses reused references.</li>
         </ul>
       </div>
-      <figure class="shot" style="margin:0">
-        <img src="../img/classcollect/reports.jpg" alt="Course profitability report with collection rate, instructor cost, profit and margin" width="2160" height="1350" loading="lazy">
-        <figcaption>Course profitability report, one of six reports, each exportable to CSV.</figcaption>
-      </figure>
+      <figure class="shot"><img src="../img/classcollect/reports.jpg" alt="Course profitability report with collection rate, instructor cost, profit and margin" width="2160" height="1350" loading="lazy"><figcaption>Course profitability, one of six reports, each exportable to CSV.</figcaption></figure>
     </div>
 
     <div class="split">
+      <div>
+        <h2>Attendance and receipts</h2>
+        <ul>
+          <li>Mark each student present, late or absent per session, with history and attendance %.</li>
+          <li>QR check-in that changes every 20 seconds, with an optional location check.</li>
+          <li>Printable receipts in Arabic or English with the center's details.</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <figure class="shot"><img src="../img/classcollect/attendance.jpg" alt="Taking attendance: present, late or absent for each student" width="2160" height="1350" loading="lazy"><figcaption>Take attendance</figcaption></figure>
+        <figure class="shot"><img src="../img/classcollect/receipt-ar-1.jpg" alt="Arabic cash receipt" width="640" height="905" loading="lazy"><figcaption>Arabic receipt</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="split flip">
       <div>
         <h2>Security in the database, not just the screen</h2>
         <p class="muted">Every rule lives in Postgres row-level security and server functions, so it holds whatever a browser sends.</p>
@@ -122,22 +104,15 @@
           <li>Content Security Policy and invite-only sign-up.</li>
         </ul>
       </div>
-      <figure class="shot" style="margin:0">
-        <img src="../img/classcollect/staff.jpg" alt="Staff and roles settings with a role permission table" width="2160" height="1350" loading="lazy">
-        <figcaption>Staff invitations and the role permission table.</figcaption>
-      </figure>
+      <figure class="shot"><img src="../img/classcollect/staff.jpg" alt="Staff and roles settings with a role permission table" width="2160" height="1350" loading="lazy"><figcaption>Staff invitations and the role permission table.</figcaption></figure>
     </div>
-
   </div>
 </section>
 
-<section class="band deep">
-  <div class="in">
-    <div class="head">
-      <h2>Tested at the size of a big center</h2>
-      <p>A simulated center of 3,200 students, 150 groups, 7,000 payments, 10,000 installments and a year of attendance.</p>
-    </div>
-    <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:0">
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Tested at the size of a big center</h2><p>A simulated center of 3,200 students, 150 groups, 7,000 payments, 10,000 installments and a year of attendance.</p></div>
+    <div class="stats">
       <div><b>0.2 s</b><span>to open any page on a phone-speed processor</span></div>
       <div><b>3,556</b><span>QR check-ins at the same moment, no errors</span></div>
       <div><b>1,500</b><span>students imported from Excel in about 9 seconds</span></div>
@@ -146,47 +121,40 @@
   </div>
 </section>
 
-<section class="band deep" style="padding-top:0">
-  <div class="in">
-    <div class="row" style="justify-content:space-between;margin-bottom:14px">
-      <h2 style="font-size:28px">Screens</h2>
-      <div class="gnav"><button type="button" id="g-prev" aria-label="Previous screenshot">←</button><button type="button" id="g-next" aria-label="Next screenshot">→</button></div>
-    </div>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Screens</h2><div class="gnav"><button type="button" id="g-prev" aria-label="Previous screenshot">←</button><button type="button" id="g-next" aria-label="Next screenshot">→</button></div></div>
     <div class="gallery" id="gallery" tabindex="0" aria-label="ClassCollect screenshots"></div>
   </div>
 </section>
 
-<section class="band">
-  <div class="in">
-    <div class="split" style="border-top:0;padding-top:0">
-      <div>
-        <h2>Stack</h2>
-        <p class="muted">Chosen to be cheap to run and easy for one team to maintain.</p>
-      </div>
-      <div class="stackbar" id="stack"></div>
-    </div>
-    <div class="split">
-      <div><h2>Want something like this?</h2></div>
-      <div>
-        <p class="lead" style="margin-bottom:24px">We build the same kind of system for clinics, gyms, schools, shops and service businesses, with AI assistants that answer customers and chase payments.</p>
-        <a class="btn primary" href="../index.html#contact">Start a project</a>
-      </div>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <div><h2>Stack</h2><p class="muted">Chosen to be cheap to run and easy for one team to maintain.</p></div>
+      <div class="rows" id="stack"></div>
     </div>
   </div>
 </section>
 
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Want something like this?</h2>
+      <p class="lead">We build the same kind of system for clinics, gyms, schools, shops and service businesses.</p>
+      <div class="row"><a class="btn primary" href="../contact.html">Start a project</a><a class="btn" href="../services.html">Our services</a></div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="site band" style="padding-block:28px">
-  <div class="in">
-    <span><b>Elevate Labs</b> · AI agents, automation and custom software</span>
-    <span class="muted">ClassCollect screenshots use fictional demo data.</span>
-  </div>
-</footer>
+<div id="foot"></div>
+<p class="wrap muted small" style="margin:-24px auto 32px">ClassCollect screenshots use fictional demo data.</p>
 
+<script src="../js/layout.js" data-base="../"></script>
 <script>
 {
-  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ROLES = [
     ["Staff", "Dashboard, students, courses and groups, attendance, payments, installments, expenses, reports, WhatsApp reminders, Excel import and backups."],
     ["Instructors", "Today page with clock in/out, QR attendance and Zoom classes; course material, assignments, tests, grading and monthly student reports."],
@@ -196,22 +164,17 @@
   const STACK = [
     ["Front end", "React, TypeScript, Vite, Tailwind CSS"],
     ["Back end", "Supabase: Postgres, Auth, Storage, row-level security"],
-    ["Payments", "InstaPay with staff approval; plans 0 to 999 EGP a month"],
-    ["Delivery", "Installable PWA on GitHub Pages, works offline in demo"],
-    ["Extras", "QR codes, Excel import, PDF receipts, Zoom links"],
+    ["Payments", "InstaPay with staff approval; plans from free to 999 EGP a month"],
+    ["Delivery", "Installable PWA on GitHub Pages; the demo works offline"],
+    ["Extras", "QR codes, Excel import, printable receipts, Zoom links"],
   ];
-  const row = ([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`;
-  document.getElementById("roles").innerHTML = ROLES.map(row).join("");
-  document.getElementById("stack").innerHTML = STACK.map(row).join("");
+  document.getElementById("roles").innerHTML = ROLES.map(([a,b]) => `<div class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
+  document.getElementById("stack").innerHTML = STACK.map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
 
-  const SHOTS = [
-    ["dashboard", "Dashboard"], ["dashboard-ar", "Dashboard in Arabic"], ["student-installments", "Student installments"],
-    ["payments", "Payments"], ["attendance", "Attendance"], ["instructors", "Instructor commissions"],
-    ["reports", "Reports"], ["portal-courses", "Student portal"], ["staff", "Staff and roles"],
-  ];
+  const SHOTS = [["dashboard","Dashboard"],["dashboard-ar","Dashboard in Arabic"],["student-installments","Student installments"],["payments","Payments"],["attendance","Attendance"],["instructors","Instructor commissions"],["reports","Reports"],["portal-courses","Student portal"],["staff","Staff and roles"]];
   const g = document.getElementById("gallery");
-  g.innerHTML = SHOTS.map(([f,t],i) => `<figure class="shot" style="border-color:#3a3530;background:#211e1b"><img src="../img/classcollect/${f}.jpg" alt="${esc(t)}" width="2160" height="1350" loading="${i<2?"eager":"lazy"}"><figcaption style="border-color:#3a3530;color:#b9b2a8">${esc(t)}</figcaption></figure>`).join("");
-  const step = d => { const w = g.firstElementChild.getBoundingClientRect().width + 16; g.scrollBy({left: d * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+  g.innerHTML = SHOTS.map(([f,t],i) => `<figure class="shot"><img src="../img/classcollect/${f}.jpg" alt="${esc(t)}" width="2160" height="1350" loading="${i<2?"eager":"lazy"}"><figcaption>${esc(t)}</figcaption></figure>`).join("");
+  const step = d => g.scrollBy({left: d * (g.firstElementChild.getBoundingClientRect().width + 16), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   document.getElementById("g-prev").onclick = () => step(-1);
   document.getElementById("g-next").onclick = () => step(1);
   g.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });

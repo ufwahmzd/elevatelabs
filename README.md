@@ -7,9 +7,15 @@ English.
 ## What's in this repository
 
 ```
-index.html                 agency website (services, work, process, contact)
+index.html                 home page
+services.html              services
+work.html                  all projects
 work/classcollect.html     case study for project one, ClassCollect
-css/site.css               shared styles for the website
+process.html               how a project runs, FAQ
+contact.html               WhatsApp, email and project brief form
+css/site.css               shared styles; the colour palette is at the top
+js/layout.js               shared header and footer for every page
+js/data.js                 services and process steps used on several pages
 img/classcollect/          ClassCollect screenshots (fictional demo data)
 projects/classcollect/     ClassCollect source code (project one)
 ```
@@ -20,8 +26,7 @@ browser to try it.
 **Live site:** https://ufwahmzd.github.io/elevatelabs/
 
 Every push to `main` deploys the website to GitHub Pages
-(`.github/workflows/pages.yml`). Only `index.html`, `css/`, `img/` and `work/`
-are published; the project source code in `projects/` is not.
+(`.github/workflows/pages.yml`). Only the page files, `css/`, `js/`, `img/` and `work/` are published; the project source code in `projects/` is not.
 
 ## Projects
 

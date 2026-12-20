@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d2ff3a'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%230b0b0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<title>Contact · Elevate Labs</title>
+<meta name="claude:search" content="Contact page of Elevate Labs with WhatsApp, email and GitHub links and a short project brief form that opens WhatsApp with the brief typed in, or copies it. Dark design with rounded cards.">
+<meta name="description" content="Contact Elevate Labs on WhatsApp or email, or send a project brief.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="contact">
+<div id="nav"></div>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="pill"><b>Contact</b> WhatsApp or email</span>
+    <h1>Tell us what slows you down</h1>
+    <p class="lead">Message us directly, or fill in the brief and send it on WhatsApp in one tap. We reply with a scope, a timeline and a fixed price.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap contact">
+    <ul class="reach" id="reach"></ul>
+    <form class="brief" id="brief">
+      <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Business<input id="f-biz" name="business" autocomplete="organization"></label>
+      <label class="full">What do you need?
+        <select id="f-type" name="type">
+          <option>AI assistant or chatbot</option>
+          <option>Automation of a manual process</option>
+          <option>Custom web app or SaaS</option>
+          <option>Dashboard and reports</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label class="full">The problem, in a few lines<textarea id="f-msg" name="message" placeholder="We take fees in cash and lose track of who still owes us…"></textarea></label>
+      <div class="full row"><button class="btn primary" type="submit">Send on WhatsApp</button><button class="btn" type="button" id="f-copy">Copy instead</button><span class="muted small" id="f-note" role="status"></span></div>
+      <div class="out" id="f-out"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<div id="foot"></div>
+<script src="js/layout.js" data-base=""></script>
+<script src="js/data.js"></script>
+<script>
+{
+  const WA = "201098791949";
+  const REACH = [
+    ["wa", "WhatsApp", "+20 109 879 1949", "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Elevate Labs, I'd like to talk about a project.")],
+    ["mail", "Email", "ufwahmzd@gmail.com", "mailto:ufwahmzd@gmail.com"],
+    ["code", "Past work", "github.com/ufwahmzd", "https://github.com/ufwahmzd"],
+  ];
+  document.getElementById("reach").innerHTML = REACH.map(([i,l,v,h]) => `<li><a href="${h}" rel="noopener"><span class="ico">${ICONS[i]}</span><span><small>${l}</small><b>${v}</b></span></a></li>`).join("");
+
+  const form = document.getElementById("brief"), out = document.getElementById("f-out"), note = document.getElementById("f-note");
+  const val = id => document.getElementById(id).value.trim();
+  const brief = () => `Project brief for Elevate Labs\nName: ${val("f-name")}\nBusiness: ${val("f-biz") || "-"}\nNeed: ${val("f-type")}\n\n${val("f-msg") || "-"}`;
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const url = `https://wa.me/${WA}?text=${encodeURIComponent(brief())}`;
+    note.textContent = "Opening WhatsApp…";
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
+  });
+  document.getElementById("f-copy").addEventListener("click", async () => {
+    if (!form.reportValidity()) return;
+    const text = brief();
+    out.textContent = text; out.classList.add("on");
+    try { await navigator.clipboard.writeText(text); note.textContent = "Copied. Paste it into WhatsApp or an email to us."; }
+    catch { note.textContent = "Select the text below and copy it."; }
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
