@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back office | Assistly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="/">Assistly</a>
+    <nav id="menu">
+      <a href="#revenue">Revenue</a>
+      <a href="#leads">Demo requests <span class="badge" id="new-leads" hidden></span></a>
+      <a href="#customers">Customers</a>
+    </nav>
+    <div class="who"><div>Back office</div><button type="button" onclick="logout()">Log out</button></div>
+  </aside>
+  <main class="main" id="view"><p class="gray">Loading…</p></main>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

@@ -44,7 +44,8 @@
           <p class="muted" style="margin-top:12px">AI agents, automation and custom software for growing businesses, in Arabic and English.</p>
         </div>
         <nav aria-label="Footer">${LINKS.map(([, h, l]) => `<a href="${base}${h}">${l}</a>`).join("")}
-          <a href="${base}work/classcollect.html">ClassCollect</a></nav>
+          <a href="${base}work/classcollect.html">ClassCollect</a>
+          <a href="${base}work/assistly.html">Assistly</a></nav>
         <div class="row">
           <a class="btn primary" href="https://wa.me/${WA}" rel="noopener">WhatsApp</a>
           <a class="btn" href="mailto:ufwahmzd@gmail.com">Email</a>
