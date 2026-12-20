@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="Run your training center in one place: students, courses, course material, QR attendance, timetables, InstaPay payments and monthly reports. Arabic and English." />
+    <link rel="canonical" href="https://ufwahmzd.github.io/Classcollect/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ClassCollect" />
+    <meta property="og:title" content="ClassCollect: training center management" />
+    <meta property="og:description" content="Run your training center in one place: students, courses, course material, QR attendance, timetables, InstaPay payments and monthly reports. Arabic and English." />
+    <meta property="og:url" content="https://ufwahmzd.github.io/Classcollect/" />
+    <meta property="og:image" content="https://ufwahmzd.github.io/Classcollect/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ClassCollect dashboard with courses, attendance and payments" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ClassCollect: training center management" />
+    <meta name="twitter:description" content="Run your training center in one place: students, courses, course material, QR attendance, timetables, InstaPay payments and monthly reports. Arabic and English." />
+    <meta name="twitter:image" content="https://ufwahmzd.github.io/Classcollect/og-image.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b1a33" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ClassCollect" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>ClassCollect</title>
+    <style>
+      #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #f3f6fa;
+        transition: opacity .35s ease, visibility .35s; font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif; }
+      #splash.splash-hide { opacity: 0; visibility: hidden; }
+      #splash .sp-box { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+      #splash .sp-logo { animation: sp-pop .6s cubic-bezier(.2,.9,.3,1.2) both, sp-float 2.4s ease-in-out .6s infinite; }
+      #splash .sp-name { font-size: 22px; font-weight: 700; letter-spacing: -.01em; color: #0b1a33; animation: sp-up .5s ease .15s both; }
+      #splash .sp-bar { width: 140px; height: 4px; border-radius: 999px; background: #dce6f4; overflow: hidden; animation: sp-up .5s ease .25s both; }
+      #splash .sp-bar::after { content: ""; display: block; width: 100%; height: 100%; border-radius: inherit; background: #1d3f73; transform-origin: left; animation: sp-fill 2.3s cubic-bezier(.4,0,.2,1) .2s both; }
+      [dir="rtl"] #splash .sp-bar::after { transform-origin: right; }
+      @keyframes sp-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      @keyframes sp-float { 50% { transform: translateY(-4px); } }
+      @keyframes sp-up { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+      /* The bar fills once while the loading screen shows (SPLASH_MS in src/App.tsx). */
+      @keyframes sp-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      /* Always midnight navy with a cloud-white mark. */
+      #splash { background: #0b1a33; } #splash .sp-name { color: #f3f6fa; } #splash .sp-bar { background: #1d3f73; } #splash .sp-bar::after { background: #b9cbe6; } #splash .sp-logo rect { fill: #f3f6fa; } #splash .sp-logo path { stroke: #0b1a33; } #splash .sp-logo circle { fill: #0b1a33; }
+      @media (prefers-reduced-motion: reduce) { #splash *, #splash *::after { animation: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div id="splash" role="status" aria-label="Loading ClassCollect">
+      <div class="sp-box">
+        <svg class="sp-logo" width="64" height="64" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0b1a33" />
+          <path d="M9 22 16 10l7 12" fill="none" stroke="#f3f6fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="16" cy="22" r="2" fill="#f3f6fa" />
+        </svg>
+        <div class="sp-name">ClassCollect</div>
+        <div class="sp-bar"></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
