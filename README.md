@@ -16,6 +16,8 @@ contact.html               WhatsApp, email and project brief form
 css/site.css               shared styles; the colour palette is at the top
 js/layout.js               shared header and footer for every page
 js/data.js                 services and process steps used on several pages
+js/motion.js               scroll reveals, counters, hover effects
+js/pixels.js               pixel heat-band animation (any <canvas class="pixels">)
 img/classcollect/          ClassCollect screenshots (fictional demo data)
 projects/classcollect/     ClassCollect source code (project one)
 ```
