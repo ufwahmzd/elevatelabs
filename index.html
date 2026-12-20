@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elevate Labs</title>
-<meta name="claude:search" content="Website for Elevate Labs, a small AI and software agency that builds AI agents, automations and custom web apps for businesses. Shows services, how a project runs, and its first project ClassCollect, a bilingual management platform for training centers. Stone and black studio layout with a brick red accent and a project brief form.">
+<meta name="claude:search" content="Website for Elevate Labs, a small AI and software agency that builds AI agents, automations and custom web apps for businesses. Shows services, how a project runs, and its first project ClassCollect, a bilingual management platform for training centers. Stone and black studio layout with a brick red accent and a contact section with WhatsApp and email and a project brief that opens in WhatsApp.">
 <meta name="description" content="Elevate Labs builds AI agents, automations and custom software for businesses in Egypt and the region. First project: ClassCollect.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%23c8371e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,8 +109,12 @@
   <div class="in contact">
     <div>
       <h2 style="margin-bottom:16px">Tell us what slows you down</h2>
-      <p class="lead">Fill in the brief and copy it into an email or WhatsApp message to us. We reply with a scope, a timeline and a fixed price.</p>
-      <p class="muted" style="margin-top:20px">Code samples and past work: <a href="https://github.com/ufwahmzd">github.com/ufwahmzd</a></p>
+      <p class="lead">Message us on WhatsApp, or fill in the brief and send it in one tap. We reply with a scope, a timeline and a fixed price.</p>
+      <ul class="reach">
+        <li><span class="muted small">WhatsApp</span><a class="btn primary" href="https://wa.me/201098791949?text=Hi%20Elevate%20Labs%2C%20I%27d%20like%20to%20talk%20about%20a%20project." rel="noopener">Chat on WhatsApp</a><b>+20 109 879 1949</b></li>
+        <li><span class="muted small">Email</span><a href="mailto:ufwahmzd@gmail.com"><b>ufwahmzd@gmail.com</b></a></li>
+        <li><span class="muted small">Past work</span><a href="https://github.com/ufwahmzd"><b>github.com/ufwahmzd</b></a></li>
+      </ul>
     </div>
     <form class="brief" id="brief" style="background:var(--bg)">
       <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
@@ -125,7 +129,7 @@
         </select>
       </label>
       <label class="full">The problem, in a few lines<textarea id="f-msg" name="message" placeholder="We take fees in cash and lose track of who still owes us…"></textarea></label>
-      <div class="full row"><button class="btn primary" type="submit">Copy my brief</button><span class="muted small" id="f-note" role="status"></span></div>
+      <div class="full row"><button class="btn primary" type="submit">Send on WhatsApp</button><button class="btn" type="button" id="f-copy">Copy instead</button><span class="muted small" id="f-note" role="status"></span></div>
       <div class="out" id="f-out"></div>
     </form>
   </div>
@@ -160,11 +164,20 @@
 
   const form = document.getElementById("brief"), out = document.getElementById("f-out"), note = document.getElementById("f-note");
   const val = id => document.getElementById(id).value.trim();
-  form.addEventListener("submit", async e => {
+  const WA = "201098791949";
+  const brief = () => `Project brief for Elevate Labs\nName: ${val("f-name")}\nBusiness: ${val("f-biz") || "-"}\nNeed: ${val("f-type")}\n\n${val("f-msg") || "-"}`;
+  form.addEventListener("submit", e => {
     e.preventDefault();
-    const text = `Project brief for Elevate Labs\nName: ${val("f-name")}\nBusiness: ${val("f-biz") || "-"}\nNeed: ${val("f-type")}\n\n${val("f-msg") || "-"}`;
+    const url = `https://wa.me/${WA}?text=${encodeURIComponent(brief())}`;
+    note.textContent = "Opening WhatsApp…";
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
+  });
+  document.getElementById("f-copy").addEventListener("click", async () => {
+    if (!form.reportValidity()) return;
+    const text = brief();
     out.textContent = text; out.classList.add("on");
-    try { await navigator.clipboard.writeText(text); note.textContent = "Copied. Paste it into an email or WhatsApp message."; }
+    try { await navigator.clipboard.writeText(text); note.textContent = "Copied. Paste it into WhatsApp or an email to us."; }
     catch { note.textContent = "Select the text below and copy it."; }
   });
 }
