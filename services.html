@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services · Elevate Labs</title>
+<meta name="claude:search" content="Services page of Elevate Labs: AI assistants, workflow automation, custom web apps and SaaS, and dashboards and reporting. Each service lists what the client gets and who it suits. Dark design with rounded cards and a bright accent.">
+<meta name="description" content="AI assistants, workflow automation, custom web apps and dashboards from Elevate Labs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23fe5101'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="services">
+<div id="nav"></div>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="pill"><b>Services</b> Four ways we help</span>
+    <h1>Software that does the repetitive work</h1>
+    <p class="lead">Every project is fixed-scope and fixed-price, built in Arabic and English, and handed over with the code and data in your name.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" id="list"></div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Not sure which one you need?</h2>
+      <p class="lead">Describe the problem and we'll suggest the smallest thing that fixes it.</p>
+      <div class="row"><a class="btn primary" href="contact.html">Start a project</a><a class="btn" href="process.html">How a project runs</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="foot"></div>
+
+<script src="js/layout.js" data-base=""></script>
+<script src="js/data.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const PIC = { apps: "dashboard", dashboards: "reports" };
+  const bubble = (who, t) => `<div class="msg ${who}">${esc(t)}</div>`;
+  const MOCK = {
+    assistants: `<figure class="shot mock"><div class="chat">
+      <div class="chat-top"><span class="av">EL</span><div><b>Academy assistant</b><small>online</small></div></div>
+      ${bubble("them","السلام عليكم، كورس الـ IELTS بكام؟")}
+      ${bubble("me","وعليكم السلام! كورس IELTS Preparation سعره 3,500 ج.م، ويمكن تقسيطه على 3 دفعات. المجموعة الجاية تبدأ السبت 7 مساءً.")}
+      ${bubble("them","Can I pay with InstaPay?")}
+      ${bubble("me","Yes. I'll send you the InstaPay address now, and a person from the team will confirm your seat.")}
+    </div><figcaption>Example conversation (sample text)</figcaption></figure>`,
+    automation: `<figure class="shot mock"><div class="flow">
+      ${[["Every morning 9:00","Check installments due in 3 days"],["Found 12 students","Write each a WhatsApp reminder in their language"],["Sent and logged","Mark who was reminded so staff don't repeat it"],["Owner summary","Collected yesterday, due this week, overdue"]].map(([a,b],j)=>`<div class="node"><span>${j+1}</span><div><b>${esc(a)}</b><small>${esc(b)}</small></div></div>`).join("")}
+    </div><figcaption>Example reminder automation (sample)</figcaption></figure>`,
+  };
+  document.getElementById("list").innerHTML = SERVICES.map((s, i) => `
+    <div class="split${i % 2 ? " flip" : ""}" id="${s.id}">
+      <div>
+        <span class="ico" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);border:1px solid var(--line);margin-bottom:18px">${ICONS[s.icon]}</span>
+        <h2>${esc(s.name)}</h2>
+        <p class="lead" style="font-size:17px">${esc(s.short)}</p>
+        <ul>${s.get.map(g => `<li>${esc(g)}</li>`).join("")}</ul>
+        <p class="small muted" style="margin-top:18px"><b style="color:var(--ink)">Good for:</b> ${esc(s.for)}</p>
+      </div>
+      ${MOCK[s.id] || `<figure class="shot"><img src="img/classcollect/${PIC[s.id]}.jpg" alt="" loading="${i < 3 ? "eager" : "lazy"}" width="2160" height="1350"><figcaption>From ClassCollect, our first project</figcaption></figure>`}
+    </div>`).join("");
+}
+</script>
+<style>
+.mock .chat{padding:18px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(80% 60% at 80% 0%,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent),var(--surface)}
+.chat-top{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.chat-top .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14px}
+.chat-top small{display:block;color:var(--accent);font-size:13px}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+.msg.them{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px;unicode-bidi:plaintext}
+.msg.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px;unicode-bidi:plaintext}
+.mock .flow{padding:22px;display:grid;gap:12px;background:radial-gradient(70% 60% at 10% 0%,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent),var(--surface)}
+.node{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);position:relative}
+.node+.node::before{content:"";position:absolute;left:31px;top:-13px;height:12px;border-left:2px dashed var(--muted)}
+.node span{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800}
+.node small{display:block;color:var(--muted)}
+</style>
+</body>
+</html>
