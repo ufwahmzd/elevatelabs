@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Printable pages (.paper) stay light in dark mode. */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.paper, .paper *)));
+
+@theme {
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+  /* Midnight navy & cloud white.
+     Greys share the navy hue; the darkest ones are the midnight navy itself. */
+  --color-slate-50: oklch(97.6% 0.006 255);   /* cloud white: page background */
+  --color-slate-100: oklch(95.6% 0.01 255);
+  --color-slate-200: oklch(91.6% 0.016 255);
+  --color-slate-300: oklch(85.8% 0.024 255);
+  --color-slate-400: oklch(69.5% 0.038 255);
+  --color-slate-500: oklch(50% 0.045 256);
+  --color-slate-600: oklch(44% 0.048 257);
+  --color-slate-700: oklch(36.5% 0.052 258);
+  --color-slate-800: oklch(28% 0.055 259);
+  --color-slate-900: oklch(22% 0.058 260);    /* midnight navy: side menu */
+  --color-slate-950: oklch(16% 0.045 260);
+  --color-brand-50: #eef3fa;
+  --color-brand-100: #dce6f4;
+  --color-brand-200: #b9cbe6;
+  --color-brand-300: #93aed6;
+  --color-brand-400: #6f8fc2;
+  --color-brand-500: #3a62a0;
+  --color-brand-600: #1d3f73;
+  --color-brand-700: #142f59;
+  --color-brand-800: #0f2445;
+  --color-brand-900: #0b1a33;
+  --color-cloud: #f3f6fa;
+  --color-ink: #0b1a33;
+}
+
+@layer base {
+  .dark { --color-brand-500: #6f8fc2; --color-brand-600: #4a73b5; --color-brand-700: #3a62a0; }
+  html { -webkit-text-size-adjust: 100%; }
+  /* No zooming inside the app: no double-tap zoom, and on phones form fields
+     use 16px text so iPhones don't zoom in when one is tapped. */
+  html, body { touch-action: pan-x pan-y; }
+  @media (pointer: coarse) {
+    input, select, textarea { font-size: max(16px, 1em) !important; }
+  }
+  /* Slashed zeros everywhere, so 0 and O never get confused (receipts, codes, amounts). */
+  *, ::before, ::after { --tw-slashed-zero: slashed-zero; }
+  body {
+    font-variant-numeric: slashed-zero;
+    font-optical-sizing: auto;
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    /* A soft navy glow at the top of every page (eased, not a hard linear fade). */
+    background-image: radial-gradient(70rem 32rem at 85% -12rem,
+      oklch(80% 0.06 255 / .35), oklch(80% 0.06 255 / .22) 30%, oklch(80% 0.06 255 / .08) 60%, transparent 85%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image: radial-gradient(70rem 32rem at 85% -12rem,
+      oklch(45% 0.09 258 / .35), oklch(45% 0.09 258 / .2) 30%, oklch(45% 0.09 258 / .07) 60%, transparent 85%);
+  }
+  input, select, textarea, button { font: inherit; }
+  /* Focus ring is never removed; lighter on dark backgrounds so it stays visible. */
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+  :where(.dark, aside) :focus-visible { @apply outline-brand-400; }
+  /* Quote marks hang outside the text edge (where the browser supports it). */
+  p, li, blockquote, figcaption { hanging-punctuation: first last; }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap
+    transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white dark:border-white/[.07] dark:bg-slate-900/80;
+    box-shadow: 0 1px 2px oklch(22% 0.058 260 / .04), 0 12px 32px -16px oklch(22% 0.058 260 / .14);
+  }
+  /* Frosted glass: the top bars, the phone tab bar and the search box. */
+  .glass {
+    @apply border border-white/70 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/70;
+    box-shadow: 0 1px 2px oklch(22% 0.058 260 / .05), 0 10px 30px -14px oklch(22% 0.058 260 / .2);
+  }
+  /* Midnight navy hero card with a soft glow. */
+  .hero {
+    @apply relative isolate overflow-hidden rounded-3xl bg-slate-900 text-white dark:border dark:border-white/10;
+    box-shadow: 0 24px 48px -24px oklch(22% 0.058 260 / .55);
+  }
+  .hero::before {
+    content: ""; position: absolute; z-index: -1; inset: -40% -10% auto auto; width: 32rem; height: 32rem; border-radius: 999px;
+    background: radial-gradient(closest-side, oklch(62% 0.11 255 / .55), oklch(62% 0.11 255 / .3) 40%, oklch(62% 0.11 255 / .1) 70%, transparent);
+  }
+  .hero::after {
+    content: ""; position: absolute; z-index: -1; inset: auto auto -50% -10%; width: 26rem; height: 26rem; border-radius: 999px;
+    background: radial-gradient(closest-side, oklch(75% 0.07 230 / .25), oklch(75% 0.07 230 / .12) 50%, transparent);
+  }
+  .btn-cloud { @apply btn bg-cloud font-semibold text-brand-900 shadow-sm shadow-black/20 hover:bg-white; }
+  .btn-glass { @apply btn border border-white/15 bg-white/10 text-white backdrop-blur hover:bg-white/15; }
+
+  /* Shadows on coloured buttons take the button's own hue instead of grey. */
+  .btn-primary { @apply btn bg-brand-600 text-white shadow-sm shadow-brand-800/30 hover:bg-brand-700; }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-50
+      dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800;
+  }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800; }
+  .btn-danger { @apply btn bg-red-600 text-white shadow-sm shadow-red-700/30 hover:bg-red-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+
+  .icon-btn {
+    @apply inline-flex size-8 items-center justify-center rounded-lg text-slate-500 transition-colors
+      hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400
+      focus:border-brand-500 focus-visible:outline-offset-0
+      dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300; }
+
+  .table-wrap { @apply overflow-x-auto; }
+  .table { @apply w-full text-sm; }
+  .table th {
+    @apply bg-slate-50 px-4 py-3 text-start text-xs font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase
+      dark:bg-slate-800/50 dark:text-slate-400;
+  }
+  .table td { @apply border-t border-slate-100 px-4 py-3 align-middle dark:border-slate-800; }
+  .table tbody tr:hover { @apply bg-slate-50/60 dark:bg-slate-800/30; }
+  .num, .table th.num { @apply text-end tabular-nums whitespace-nowrap; }
+  /* Phones: text columns keep a readable width and the table scrolls
+     sideways, instead of squeezing a few words onto each line. */
+  @media (max-width: 639px) {
+    .table td:not(.num):not(.whitespace-nowrap) { min-width: 10rem; }
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-700
+      dark:bg-slate-800 dark:text-slate-300;
+  }
+}
+
+/* Page change from the side menu: a short fade and rise. */
+@keyframes page-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-enter .28s ease-out both; }
+
+/* Accent bar that grows on the active side-menu item. */
+@keyframes nav-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.nav-active::before {
+  content: ""; position: absolute; inset-inline-start: -12px; top: 10px; bottom: 10px; width: 4px;
+  border-radius: 999px; background: var(--color-brand-200); animation: nav-bar .25s ease-out both;
+}
+.nav-active .nav-badge { background: oklch(22% 0.058 260 / .12); color: var(--color-brand-900); }
+/* Phone tab bar: the active tab's icon sits in a small navy pill. */
+@keyframes tab-pop { from { transform: scale(.8); opacity: .4; } to { transform: none; opacity: 1; } }
+.tab-active .tab-pill { animation: tab-pop .22s ease-out both; }
+
+/* Phone menu slides in from the side (mirrored for Arabic). */
+@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes drawer-in-rtl { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.drawer-in { animation: drawer-in .25s ease-out both; }
+[dir="rtl"] .drawer-in { animation-name: drawer-in-rtl; }
+.drawer-fade { animation: fade-in .25s ease-out both; }
+
+/* Dialogs: the backdrop and the dialog fade in together as one group; the dialog also rises. */
+@keyframes modal-rise { from { transform: translateY(12px) scale(.98); } to { transform: none; } }
+.modal-in { animation: fade-in .18s ease-out both; }
+.modal-in > [role="dialog"] { animation: modal-rise .22s cubic-bezier(.2, .8, .2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .nav-active::before, .tab-active .tab-pill, .drawer-in, .drawer-fade, .modal-in, .modal-in > [role="dialog"] { animation: none; }
+}
+
+/* Contrast (WCAG AA) in dark mode for text that has no dark colour of its own:
+   grey hint text and brand-coloured links would be too dark on navy. */
+:where(.dark) .text-slate-500:not([class*="dark:text-"]):not(:where(.paper, .paper *)) { color: var(--color-slate-400); }
+:where(.dark) .text-brand-600:not([class*="dark:text-"]):not(:where(.paper, .paper *)) { color: var(--color-brand-500); }
