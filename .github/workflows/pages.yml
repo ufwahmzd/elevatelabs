@@ -25,6 +25,8 @@ jobs:
           mkdir _site
           cp -r *.html css js img work demo _site/
           touch _site/.nojekyll
+          # Stamp CSS/JS links with this commit so browsers never mix old and new files.
+          find _site -name '*.html' -exec sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
