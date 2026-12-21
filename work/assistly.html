@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
 <title>Assistly case study</title>
-<meta name="claude:search" content="Case study page from Elevate Labs about Assistly, an AI receptionist for clinics, salons and shops in Egypt that answers calls, WhatsApp and web chat in Egyptian Arabic and English, books into the real calendar, takes messages and transfers urgent calls. Covers the problem, the three apps, bilingual conversations, VAT-aware revenue reporting, security and the stack, with a screenshot gallery. Dark design with rounded media cards and a bright accent.">
-<meta name="description" content="How Elevate Labs built Assistly, an AI receptionist that answers calls and WhatsApp in Egyptian Arabic and English, books appointments and takes messages.">
+<meta name="claude:search" content="Case study page from Elevate Labs about the Assistly website, a bilingual English and Egyptian Arabic landing page for an AI receptionist that answers calls and WhatsApp for clinics and salons in Egypt. Covers the brief, the Egyptian blue and turquoise palette, the 3 a.m. wall clock and animated sample chat, light and dark mode, the demo form, and accessibility, with a screenshot gallery. Dark design with rounded media cards and a bright accent.">
+<meta name="description" content="How Elevate Labs designed the Assistly website: a bilingual landing page for an AI receptionist that answers calls and WhatsApp in Egyptian Arabic and English.">
 <link rel="stylesheet" href="../css/site.css">
 </head>
 <body data-page="work">
@@ -19,22 +19,22 @@
 <section class="hero" style="padding-bottom:0">
   <div class="wrap">
     <a class="pill" href="../work.html" style="text-decoration:none"><b>Project 02</b> ← All work</a>
-    <h1 style="max-width:16ch">Assistly answers every call, even at 3 a.m.</h1>
-    <p class="lead">An AI receptionist for clinics, salons and shops in Egypt. It picks up calls, WhatsApp and web chat in Egyptian Arabic and English, books into the real calendar, takes messages and passes emergencies to staff.</p>
+    <h1 style="max-width:16ch">A website for a receptionist that never sleeps</h1>
+    <p class="lead">Assistly is an AI receptionist that answers calls and WhatsApp for clinics, salons and shops in Egypt. We designed its website around one moment: a patient booking a check-up at 3:12 a.m., in Egyptian Arabic, while the clinic is asleep.</p>
     <div class="row">
-      <a class="btn primary" href="https://github.com/ufwahmzd/elevatelabs/tree/main/projects/assistly" rel="noopener">Source on GitHub</a>
-      <a class="btn" href="#screens">See the screens</a>
+      <a class="btn primary" href="../demo/assistly/" rel="noopener">Open live site</a>
+      <a class="btn" href="https://github.com/ufwahmzd/elevatelabs/blob/main/demo/assistly/index.html" rel="noopener">Source on GitHub</a>
     </div>
-    <p class="muted small" style="margin-top:14px">The screens come from the working app, answering for a fictional practice, “Smile Dental Clinic”. It runs on any machine with Node.js in two commands.</p>
+    <p class="muted small" style="margin-top:14px">The live site is a working prototype: the demo form confirms your booking on screen but doesn't send your details anywhere.</p>
   </div>
   <canvas class="pixels hero-pixels" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="showcase pulled">
       <div class="frame">
-        <div class="top"><i></i><i></i><i></i><span>Assistly · Clinic dashboard</span></div>
-        <img src="../img/assistly/dashboard.jpg" alt="Clinic dashboard: calls handled this month, bookings made by Assistly, upcoming appointments and the latest calls with summaries" width="2160" height="1350">
+        <div class="top"><i></i><i></i><i></i><span>Assistly · Home</span></div>
+        <img src="../img/assistly/hero.jpg" alt="Assistly home page: a bilingual headline on Egyptian blue, a wall clock at 3:12 and a WhatsApp conversation in Arabic ending in a new booking" width="2160" height="1350">
       </div>
-      <div class="phone"><img src="../img/assistly/phone-chat-ar.jpg" alt="A caller asking in Egyptian Arabic for opening hours and booking a check-up for tomorrow" width="1170" height="1992"></div>
+      <div class="phone"><img src="../img/assistly/phone-chat.jpg" alt="The sample Arabic WhatsApp conversation on a phone" width="1170" height="1992"></div>
     </div>
   </div>
 </section>
@@ -42,10 +42,10 @@
 <section style="padding-block:24px 0">
   <div class="wrap">
     <dl class="meta" style="margin-top:0">
-      <div><dt>Client</dt><dd>Clinics, salons and shops, Egypt</dd></div>
-      <div><dt>Type</dt><dd>AI receptionist SaaS</dd></div>
-      <div><dt>Languages</dt><dd>Egyptian Arabic and English</dd></div>
-      <div><dt>Status</dt><dd>Working product, three subscription plans</dd></div>
+      <div><dt>Client</dt><dd>Assistly, AI receptionist startup, Egypt</dd></div>
+      <div><dt>Type</dt><dd>Marketing website</dd></div>
+      <div><dt>Languages</dt><dd>English and Egyptian Arabic</dd></div>
+      <div><dt>Status</dt><dd>Live prototype</dd></div>
     </dl>
   </div>
 </section>
@@ -54,87 +54,71 @@
   <div class="wrap">
     <div class="split">
       <div>
-        <h2>The problem</h2>
-        <p class="muted">A small clinic or salon has one person at the front desk. While they look after the customer in front of them, the phone rings out, WhatsApp piles up, and after closing time nobody answers at all. Every missed call is a booking that goes to a competitor, and every forgotten appointment is an empty chair.</p>
+        <h2>The brief</h2>
+        <p class="muted">Owners of small clinics and salons lose bookings every time the phone rings out. The site had to make that promise in a few seconds, in both languages its customers use, and get the owner to book a demo. It also had to feel Egyptian rather than like another imported SaaS template.</p>
       </div>
-      <figure class="shot"><img src="../img/assistly/live-chat.jpg" alt="Live conversation on the Assistly website booking a dental check-up, with a confirmation that the appointment was saved to the clinic calendar" width="2160" height="1350" loading="lazy"><figcaption>A real booking from the website chat, saved straight into the clinic's calendar.</figcaption></figure>
+      <figure class="shot"><img src="../img/assistly/features.jpg" alt="Features section: six things Assistly does, each with an icon and a short line" width="2160" height="1350" loading="lazy"><figcaption>Six features, each said in one plain sentence an owner would use.</figcaption></figure>
     </div>
 
     <div style="padding-block:clamp(28px,4vw,56px)">
-      <div class="head"><h2>Three apps on the same data</h2><p>Callers, business owners and the Assistly team each see their own part.</p></div>
-      <div class="grid" id="roles"></div>
+      <div class="head"><h2>Design choices</h2><p>Each one comes from the product's world, not from a template.</p></div>
+      <div class="grid" id="choices"></div>
     </div>
 
     <div class="split flip">
       <div>
-        <h2>A receptionist that knows the calendar</h2>
-        <p class="muted">Assistly only answers from what the business gives it, and every booking comes from real availability.</p>
+        <h2>The 3 a.m. moment</h2>
+        <p class="muted">The hero shows the product working instead of describing it.</p>
         <ul>
-          <li>Opening hours, prices, location and the business's own FAQ, in the caller's language.</li>
-          <li>Understands “tomorrow”, “Tuesday” or “بكرة”, then offers two free times that fit the service's length.</li>
-          <li>Checks the slot again inside a database transaction before saving, so two callers can't take the same time.</li>
-          <li>Cancels by phone number, takes messages, and transfers emergencies to staff on plans that include it.</li>
-          <li>Queues an SMS reminder the day before each booking, once, to cut no-shows.</li>
+          <li>The headline says it in English, then in everyday Egyptian Arabic: “ولا مكالمة هتفوتك تاني.”</li>
+          <li>A wall clock behind the chat, with Eastern Arabic numerals, stands at 3:12, the same time as the WhatsApp message.</li>
+          <li>The conversation plays out message by message and ends in a new booking card, with a Replay button.</li>
+          <li>The animation switches off for visitors who ask their device for reduced motion.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="../img/assistly/appointments.jpg" alt="Appointments page with free times for the chosen service and upcoming bookings from calls, WhatsApp and web chat" width="2160" height="1350" loading="lazy"><figcaption>Bookings from calls, WhatsApp and web chat in one calendar, with reminder status.</figcaption></figure>
+      <figure class="shot"><img src="../img/assistly/hero-dark.jpg" alt="The home page in dark mode" width="2160" height="1350" loading="lazy"><figcaption>The same hero in dark mode, which follows the visitor's device setting.</figcaption></figure>
     </div>
 
     <div class="split">
       <div>
-        <h2>Speaks the way customers do</h2>
+        <h2>From reading to booking</h2>
         <ul>
-          <li>Everyday Egyptian Arabic, not only formal Arabic, and English. It replies in whichever the caller uses.</li>
-          <li>Arabic replies use Arabic numerals and times of day the way people say them: “الساعة ٦ المسا”.</li>
-          <li>Each service has an English and an Arabic name, so prices are quoted in the caller's language.</li>
-          <li>Every call is saved with a full transcript, its result and a one-line summary for the owner.</li>
+          <li>A four-step timeline shows how a business goes live without a new number or equipment.</li>
+          <li>Three monthly plans; choosing one fills in the plan on the demo form.</li>
+          <li>The form uses large pill buttons for business type and demo language, easy to tap on a phone.</li>
+          <li>Submitting thanks the owner by name and repeats the number we'll call.</li>
         </ul>
       </div>
       <div class="pair">
-        <figure class="shot"><img src="../img/assistly/calls.jpg" alt="Calls and chats list with summaries and an Arabic call transcript" width="2160" height="1350" loading="lazy"><figcaption>Calls with transcripts</figcaption></figure>
-        <figure class="shot"><img src="../img/assistly/phone-dashboard.jpg" alt="Clinic dashboard on a phone" width="1170" height="1992" loading="lazy"><figcaption>Dashboard on a phone</figcaption></figure>
+        <figure class="shot"><img src="../img/assistly/pricing.jpg" alt="Three monthly plans: Starter, Business and Branches" width="2160" height="1350" loading="lazy"><figcaption>Plans</figcaption></figure>
+        <figure class="shot"><img src="../img/assistly/demo-done.jpg" alt="Demo form confirmation thanking the owner by name" width="2160" height="1350" loading="lazy"><figcaption>Demo booked</figcaption></figure>
       </div>
     </div>
 
     <div class="split flip">
       <div>
-        <h2>Revenue reported the way an accountant would</h2>
-        <p class="muted">Assistly's own back office tracks the subscription business behind the product.</p>
+        <h2>Built to be read by everyone</h2>
+        <p class="muted">Accessibility was part of the design, not a pass at the end.</p>
         <ul>
-          <li>Plan prices include Egypt's 14% VAT, so monthly billing is split into gross billed, VAT owed and revenue recognised.</li>
-          <li>MRR, ARR and average revenue per account are worked out from net revenue, not from what customers pay.</li>
-          <li>Sales pipeline from the demo form: new, contacted, scheduled, converted or lost, with win rate and churn.</li>
-          <li>Converting a lead starts billing; trials show as pipeline value until then.</li>
+          <li>Arabic text is marked as Arabic and right-to-left, so it shapes and reads correctly.</li>
+          <li>A visible turquoise focus ring for keyboard users on every link, button and field.</li>
+          <li>Touch targets of at least 44 pixels, and no sideways scrolling on a phone.</li>
+          <li>Real labels on every form field, and a confirmation that screen readers announce.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="../img/assistly/admin-revenue.jpg" alt="Back-office revenue page with net MRR, ARR, ARPA, a VAT breakdown, plan mix, sales funnel and platform usage" width="2160" height="1350" loading="lazy"><figcaption>Monthly billing split into revenue and VAT, with plan mix and sales funnel.</figcaption></figure>
-    </div>
-
-    <div class="split">
-      <div>
-        <h2>Rules on the server, not just the screen</h2>
-        <p class="muted">Plan limits and permissions hold whatever a browser sends.</p>
-        <ul>
-          <li>Monthly call allowances, languages, reminders and transfers are checked by the server for each plan.</li>
-          <li>Each owner only ever reaches their own business; the back office is admin-only.</li>
-          <li>Passwords hashed with scrypt; sessions in HttpOnly cookies; cross-site requests refused.</li>
-          <li>Every conversation has its own secret token, and the chat endpoints are rate-limited.</li>
-          <li>Uploaded price lists are private to staff.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="../img/assistly/settings.jpg" alt="Settings page with business details, opening hours, languages limited by plan, tasks, greeting and FAQ" width="2160" height="1350" loading="lazy"><figcaption>Settings: languages outside the plan are locked until an upgrade.</figcaption></figure>
+      <figure class="shot"><img src="../img/assistly/phone-hero.jpg" alt="The home page on a phone" width="1170" height="1992" loading="lazy" style="max-width:360px;margin-inline:auto"><figcaption>On a phone</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2>Small enough to run anywhere</h2><p>One Node.js server and a single database file. No external services are needed to try it.</p></div>
+    <div class="head"><h2>Light by design</h2><p>Fast on a phone on a weak connection, which is how many owners will see it first.</p></div>
     <div class="stats">
-      <div><b>15</b><span>automated tests: booking, cancelling, transfers, sign-up and billing</span></div>
-      <div><b>2</b><span>libraries beyond Node itself: Express and Multer</span></div>
-      <div><b>14 days</b><span>of real calendar searched for free times on every booking request</span></div>
-      <div><b>1 min</b><span>between runs of the SMS reminder job</span></div>
+      <div><b>1</b><span>HTML file: no framework and no build step</span></div>
+      <div><b>9 KB</b><span>the whole page, compressed, before the font</span></div>
+      <div><b>34</b><span>lines of JavaScript, for the replay and the form</span></div>
+      <div><b>2</b><span>colour modes, light and dark, from the same tokens</span></div>
     </div>
   </div>
 </section>
@@ -142,14 +126,14 @@
 <section style="padding-top:0" id="screens">
   <div class="wrap">
     <div class="head"><h2>Screens</h2><div class="gnav"><button type="button" id="g-prev" aria-label="Previous screenshot">←</button><button type="button" id="g-next" aria-label="Next screenshot">→</button></div></div>
-    <div class="gallery" id="gallery" tabindex="0" aria-label="Assistly screenshots"></div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Assistly website screenshots"></div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
     <div class="split" style="align-items:start">
-      <div><h2>Stack</h2><p class="muted">Chosen so one person can run it, and so a voice or WhatsApp provider can plug straight in.</p></div>
+      <div><h2>Stack</h2><p class="muted">Simple enough to host anywhere and to hand over to the client's team.</p></div>
       <div class="rows" id="stack"></div>
     </div>
   </div>
@@ -158,16 +142,16 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="cta-band"><canvas class="pixels bg" aria-hidden="true" data-power="0.8" data-width="0.3"></canvas>
-      <h2>Want an assistant for your business?</h2>
-      <p class="lead">We build assistants that answer from your own prices, hours and FAQ, in Arabic and English.</p>
-      <div class="row"><a class="btn primary" href="../contact.html">Start a project</a><a class="btn" href="../services.html#assistants">AI assistants</a></div>
+      <h2>Need a site that sounds like your customers?</h2>
+      <p class="lead">We design bilingual websites and assistants for businesses in Egypt, in Arabic and English.</p>
+      <div class="row"><a class="btn primary" href="../contact.html">Start a project</a><a class="btn" href="../services.html">Our services</a></div>
     </div>
   </div>
 </section>
 </main>
 
 <div id="foot"></div>
-<p class="wrap muted small" style="margin:-24px auto 32px">Assistly screenshots use fictional demo data.</p>
+<p class="wrap muted small" style="margin:-24px auto 32px">The clinic, conversation, prices and contact details on the Assistly site are samples.</p>
 
 <script src="../js/layout.js" data-base="../"></script>
 <script src="../js/motion.js" defer></script>
@@ -175,22 +159,22 @@
 <script>
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const ROLES = [
-    ["Callers", "Phone, WhatsApp or the website chat. Ask about hours and prices, book, cancel, leave a message, or reach staff in an emergency."],
-    ["Business owners", "Calls used against the plan, bookings Assistly made, appointments, transcripts, messages, services and prices, settings and billing."],
-    ["Assistly back office", "Demo requests as a sales pipeline, every customer's usage, and subscription revenue net of VAT."],
+  const CHOICES = [
+    ["Egyptian blue and turquoise", "The palette borrows from Egyptian blue pigment and faience turquoise: deep blue for trust, turquoise for every action and every new booking."],
+    ["One typeface for both scripts", "Alexandria was designed for Arabic and Latin together, so the English and Arabic headlines feel like one voice."],
+    ["Arabic as it's spoken", "Every Arabic line is Egyptian colloquial, the way a patient actually writes on WhatsApp, not formal Arabic."],
   ];
   const STACK = [
-    ["Back end", "Node.js and Express, with SQLite built into Node"],
-    ["Conversation engine", "Rule-based and bilingual, reading each business's hours, services, calendar and FAQ"],
-    ["Front end", "Plain HTML, CSS and JavaScript; no build step"],
-    ["Channels", "One API for phone, WhatsApp and web chat; a voice or WhatsApp provider plugs in"],
-    ["Plans", "Starter 999, Business 2,499, Enterprise 5,999 EGP a month, VAT included"],
+    ["Page", "One HTML file with plain CSS and a little JavaScript"],
+    ["Type", "Alexandria from Google Fonts, for Arabic and Latin"],
+    ["Colour", "Design tokens with CSS light-dark(), following the device setting"],
+    ["Motion", "CSS animation only, switched off for reduced motion"],
+    ["Hosting", "GitHub Pages, alongside this website"],
   ];
-  document.getElementById("roles").innerHTML = ROLES.map(([a,b]) => `<div class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
+  document.getElementById("choices").innerHTML = CHOICES.map(([a,b]) => `<div class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
   document.getElementById("stack").innerHTML = STACK.map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
 
-  const SHOTS = [["dashboard","Clinic dashboard"],["live-chat","Live chat booking"],["calls","Calls and transcripts"],["appointments","Appointments"],["messages","Messages"],["services","Services and prices"],["settings","Settings"],["plan","Plan and billing"],["admin-revenue","Back office: revenue"],["admin-leads","Back office: demo requests"],["admin-customers","Back office: customers"],["landing","Landing page"]];
+  const SHOTS = [["hero","Home"],["hero-dark","Home in dark mode"],["features","Features"],["how","How it works"],["pricing","Plans"],["pricing-dark","Plans in dark mode"],["demo-form","Book a demo"],["demo-done","Demo booked"],["faq","Questions"]];
   const g = document.getElementById("gallery");
   g.innerHTML = SHOTS.map(([f,t],i) => `<figure class="shot"><img src="../img/assistly/${f}.jpg" alt="${esc(t)}" width="2160" height="1350" loading="${i<2?"eager":"lazy"}"><figcaption>${esc(t)}</figcaption></figure>`).join("");
   const step = d => g.scrollBy({left: d * (g.firstElementChild.getBoundingClientRect().width + 16), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});

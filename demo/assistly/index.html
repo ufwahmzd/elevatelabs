@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistly website</title>
+<meta name="claude:search" content="A one-page website for Assistly, an AI receptionist that answers phone calls and WhatsApp for small businesses. It opens on a deep blue band with a bilingual English and Arabic headline, a large wall clock showing 3:12 and a sample chat that plays out as a booking. Below are features, a four-step timeline, three monthly plans, a demo booking form with pill options, an FAQ and a footer. A startup landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. Design tokens: Egyptian blue, faience turquoise, ink. Alexandria covers Arabic and Latin ===== */
+:root{color-scheme:light dark;--bg:light-dark(#fdfdff,#0c1030);--ink:light-dark(#151a3d,#eceefb);--soft:light-dark(#4b5275,#aeb5d6);--line:light-dark(#dde1f0,#262d5e);--edge:light-dark(#858db3,#4a5390);--tint:light-dark(#eef0fb,#121845);--blue:light-dark(#2338a8,#1b2b8c);--deep:light-dark(#121e78,#0a1150);--link:light-dark(#2338a8,#9aa8ff);--tq:#33c2b0;--on-tq:#0b1b2b;--foot:light-dark(#151a3d,#070a22);--font:"Alexandria","Segoe UI",Tahoma,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ===== 2. Base ===== */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--font);overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:700;letter-spacing:-.015em}h2{font-size:clamp(30px,3.6vw,44px)}p{margin:0}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--tq);outline-offset:3px}
+/* ===== 3. Reusable classes: band, container, split layout, buttons ===== */
+.band{padding-block:clamp(64px,8vw,112px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(32px,6vw,96px);align-items:start}.split-head{position:sticky;top:112px}.split-head p,.sec-head p{color:var(--soft);margin-top:16px;max-width:40ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid transparent;font:600 16px/1 var(--font);text-decoration:none;cursor:pointer}.btn:hover{filter:brightness(1.08)}
+.btn-blue{background:var(--blue);color:#fff}.btn-tq{background:var(--tq);color:var(--on-tq)}.btn-line{border-color:currentColor;color:inherit;background:none}
+.note{font-size:13.5px;color:var(--soft);margin-top:16px}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.split-head{position:static}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== 4. Navigation bar ===== -->
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.nav{display:flex;align-items:center;gap:32px;min-height:76px}
+.logo{--mark:var(--link);display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.links{display:flex;gap:30px;margin-inline-start:auto}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;padding-block:12px;white-space:nowrap}
+.links a:hover{color:var(--link)}
+@media (max-width:900px){.nav{flex-wrap:wrap;gap:0 16px;padding-top:10px}.nav .btn{margin-inline-start:auto;min-height:44px;padding:0 18px}.links{order:3;width:100%;margin:0;gap:24px;overflow-x:auto}}
+</style>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg width="32" height="32" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 3h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H13l-6 5v-5H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="var(--mark)"/><circle cx="20.5" cy="11" r="3.4" fill="var(--tq)"/></svg>
+      Assistly
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-blue" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main>
+<!-- ===== 5. Hero: headline and a sample live conversation ===== -->
+<style>
+.hero{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding-top:clamp(48px,6vw,88px)}
+.stage{position:relative}
+.clock{position:absolute;left:50%;top:50%;width:160%;height:auto;transform:translate(-50%,-50%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.06}
+.hero h1 .ar{display:block;margin-top:14px;font-weight:600;line-height:1.35;text-align:left}
+.lede{font-size:18px;color:#e1e6ff;margin-top:26px;max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.for{margin-top:28px;color:#c7cff6;font-size:15px}
+.chat{position:relative;background:color-mix(in srgb,var(--deep) 72%,transparent);border-radius:28px;padding:22px}
+.chat-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+.who{font-weight:600;display:flex;align-items:center;gap:8px}
+.who::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tq)}
+.when{font-size:14px;color:#b9c2f0;white-space:nowrap}
+.thread{display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.75}
+.msg{max-width:86%;padding:10px 16px;border-radius:20px}
+.in{align-self:flex-start;background:#fff;color:#151a3d;border-start-start-radius:6px}
+.out{align-self:flex-end;background:var(--blue);color:#fff;border-start-end-radius:6px}
+.booked{display:flex;gap:14px;align-items:flex-start;margin-top:18px;background:var(--tq);color:var(--on-tq);border-radius:18px;padding:16px 18px}
+.booked svg{flex:none;margin-top:2px}
+.b1{font-size:14px;font-weight:600}.b2{font-size:21px;font-weight:700;line-height:1.25}.b3{font-size:14.5px}
+.chat-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px}
+.sample{font-size:13.5px;color:#b9c2f0;line-height:1.5}
+.replay{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font:500 14px var(--font);cursor:pointer}
+.replay:hover{border-color:#fff}
+.play .msg,.play .booked{animation:pop .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.chat{padding:16px;border-radius:22px}.thread{font-size:16px}.chat-foot{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.replay{display:none}}
+</style>
+<section class="hero band" id="top">
+
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Every call answered, even at 3&nbsp;a.m.
+        <span class="ar" lang="ar" dir="rtl">ولا مكالمة هتفوتك تاني.</span>
+      </h1>
+      <p class="lede">Assistly picks up your phone and WhatsApp straight away, in everyday Egyptian Arabic or English. It books appointments, sends reminders and takes messages, so you never lose a customer to a missed call.</p>
+      <div class="ctas">
+        <a class="btn btn-tq" href="#demo">Book a demo</a>
+        <a class="btn btn-line" href="#pricing">See plans</a>
+      </div>
+      <p class="for">Built for clinics, salons, restaurants, gyms and real estate offices in Egypt.</p>
+    </div>
+
+    <div class="stage">
+      <!-- Wall clock at 3:12, with Eastern Arabic numerals -->
+      <svg class="clock" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="194" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.16)" stroke-width="5"/>
+        <g stroke="rgba(255,255,255,.24)" stroke-width="5" stroke-linecap="round">
+          <line x1="200" y1="24" x2="200" y2="46" transform="rotate(30 200 200)"/><line x1="200" y1="24" x2="200" y2="46" transform="rotate(60 200 200)"/><line x1="200" y1="24" x2="200" y2="46" transform="rotate(120 200 200)"/><line x1="200" y1="24" x2="200" y2="46" transform="rotate(150 200 200)"/><line x1="200" y1="24" x2="200" y2="46" transform="rotate(210 200 200)"/><line x1="200" y1="24" x2="200" y2="46" transform="rotate(240 200 200)"/><line x1="200" y1="24" x2="200" y2="46" transform="rotate(300 200 200)"/><line x1="200" y1="24" x2="200" y2="46" transform="rotate(330 200 200)"/>
+        </g>
+        <g fill="rgba(255,255,255,.28)" font-family="Alexandria, Tahoma, sans-serif" font-size="40" font-weight="600" text-anchor="middle">
+          <text x="200" y="70">١٢</text><text x="346" y="214">٣</text><text x="200" y="360">٦</text><text x="56" y="214">٩</text>
+        </g>
+        <g stroke-linecap="round">
+          <line x1="200" y1="200" x2="200" y2="108" stroke="rgba(255,255,255,.34)" stroke-width="13" transform="rotate(96 200 200)"/>
+          <line x1="200" y1="200" x2="200" y2="62" stroke="rgba(255,255,255,.34)" stroke-width="8" transform="rotate(72 200 200)"/>
+          <line x1="200" y1="228" x2="200" y2="52" stroke="#33c2b0" stroke-opacity=".75" stroke-width="3" transform="rotate(222 200 200)"/>
+        </g>
+        <circle cx="200" cy="200" r="9" fill="#33c2b0"/>
+      </svg>
+    <div class="chat play" id="chat" role="group" aria-label="Sample WhatsApp conversation in Egyptian Arabic">
+      <div class="chat-top"><span class="who">Nour Dental Clinic</span><span class="when">WhatsApp, 3:12 a.m.</span></div>
+      <div class="thread" lang="ar" dir="rtl">
+        <p class="msg in" style="--d:.3s">مساء الخير، ممكن أحجز كشف بكرة؟</p>
+        <p class="msg out" style="--d:1.1s">أهلاً بيكي! بكرة الخميس فيه ميعادين: ١١ الصبح أو ٤ العصر. أنهي واحد يناسبك؟</p>
+        <p class="msg in" style="--d:2s">٤ العصر تمام.</p>
+        <p class="msg out" style="--d:2.7s">تمام، حجزتلك الخميس الساعة ٤ العصر مع دكتورة منى. هبعتلك رسالة تفكّرك قبل الميعاد بساعة.</p>
+      </div>
+      <div class="booked" style="--d:3.5s">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>
+        <div>
+          <p class="b1">New booking in your calendar</p>
+          <p class="b2">Thursday, 4:00 p.m.</p>
+          <p class="b3">Checkup with Dr. Mona. Reminder goes out at 3:00 p.m.</p>
+        </div>
+      </div>
+      <div class="chat-foot">
+        <p class="sample">Sample conversation: a patient books at 3:12 a.m. and nobody at the clinic has to wake up.</p>
+        <button class="replay" id="replay" type="button">Replay</button>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. Features: six services ===== -->
+<style>
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
+.feat{border-top:2px solid var(--line);padding-top:26px}
+.feat svg{color:var(--link);margin-bottom:16px}
+.feat h3{font-size:21px;margin-bottom:8px}
+.feat p{color:var(--soft)}
+@media (max-width:640px){.feats{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section class="band" id="features">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>What Assistly does while you work</h2>
+      <p>It sits on your phone line and your WhatsApp. When a customer gets in touch, it answers, helps them and keeps you in the loop.</p>
+    </div>
+    <div class="feats">
+      <article class="feat">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+        <h3>Answers every call and WhatsApp</h3>
+        <p>Picks up on the first ring, day or night, Fridays and holidays included.</p>
+      </article>
+      <article class="feat">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21.5 18.5"/></svg>
+        <h3>Handles ten callers at once</h3>
+        <p>No busy tone and no waiting on hold, even in your busiest hour.</p>
+      </article>
+      <article class="feat">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>
+        <h3>Books, moves and cancels appointments</h3>
+        <p>Checks your free slots and writes every booking straight into your calendar.</p>
+      </article>
+      <article class="feat">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>
+        <h3>Sends reminders</h3>
+        <p>Messages customers before their appointment, so fewer people forget to come.</p>
+      </article>
+      <article class="feat">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8.5h8M8 12h5"/></svg>
+        <h3>Takes messages</h3>
+        <p>Notes what the caller wanted and sends you a short summary to read later.</p>
+      </article>
+      <article class="feat">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h9M7.5 4v2M5 6c.5 4 3 6.5 6 7.5M10 6c-.8 4-3.2 6.8-6.5 8M13 21l3.5-9 3.5 9M14.3 18h4.4"/></svg>
+        <h3>Speaks Egyptian Arabic and English</h3>
+        <p>Understands everyday Egyptian Arabic and switches to English when the caller does.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. How it works: four-step timeline ===== -->
+<style>
+.how{background:var(--tint)}
+.steps{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;position:relative}
+.steps::before{content:"";position:absolute;top:25px;left:26px;right:26px;height:2px;background:var(--edge);opacity:.5}
+.steps li{position:relative}
+.num{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--link);color:var(--bg);font-weight:700;font-size:19px;margin-bottom:22px}
+.steps li:last-child .num{background:var(--tq);color:var(--on-tq)}
+.steps h3{font-size:21px;margin-bottom:8px}
+.steps p{color:var(--soft)}
+@media (max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:32px}.steps::before{top:0;bottom:0;left:25px;right:auto;width:2px;height:auto}.steps li{padding-left:78px;min-height:52px}.num{position:absolute;left:0;top:0;margin:0}}
+</style>
+<section class="band how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Live in four steps</h2>
+      <p>You keep your phone number and your WhatsApp. Assistly joins your front desk.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Book a demo</h3><p>Tell us about your business and hear Assistly answer questions like your customers ask.</p></li>
+      <li><span class="num">2</span><h3>Share your details</h3><p>Your opening hours, services, prices and the names of your staff.</p></li>
+      <li><span class="num">3</span><h3>Connect your number</h3><p>Forward your calls to Assistly and link your WhatsApp Business account.</p></li>
+      <li><span class="num">4</span><h3>Go live</h3><p>Assistly starts answering. Every booking and message shows up in your dashboard.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 8. Pricing: three monthly plans ===== -->
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:52px;border:1.5px solid var(--line);border-radius:28px;overflow:hidden}
+.plan{display:flex;flex-direction:column;gap:18px;padding:36px 32px}
+.plan + .plan{border-left:1.5px solid var(--line)}
+.plan h3{font-size:24px}
+.fit{color:var(--soft);margin-top:-10px}
+.amt{display:block;font-size:clamp(32px,3.2vw,42px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.per{color:var(--soft);font-size:15px}
+.ticks{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:12px}
+.ticks li{position:relative;padding-left:30px}
+.ticks li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:6px;border-left:2.5px solid var(--link);border-bottom:2.5px solid var(--link);transform:rotate(-45deg)}
+.plan .btn{margin-top:auto}
+.plan.main{background:var(--blue);color:#fff;border-color:transparent}
+.plan.main .fit,.plan.main .per{color:#d6dcff}
+.plan.main .ticks li::before{border-color:var(--tq)}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan + .plan{border-left:0;border-top:1.5px solid var(--line)}}
+</style>
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Monthly plans, no contracts</h2>
+      <p>Every plan answers calls and WhatsApp in Arabic and English. Change or cancel at the end of any month.</p>
+    </div>
+    <!-- Sample prices: replace with your own -->
+    <div class="plans">
+      <article class="plan">
+        <h3>Starter</h3>
+        <p class="fit">For a single doctor, stylist or small shop</p>
+        <p><span class="amt">EGP 1,500</span><span class="per">a month</span></p>
+        <ul class="ticks"><li>Up to 300 conversations a month</li><li>One phone number and WhatsApp</li><li>Up to 3 calls at the same time</li><li>Bookings and reminders</li></ul>
+        <a class="btn btn-line" href="#demo" data-plan="Starter">Choose Starter</a>
+      </article>
+      <article class="plan main">
+        <h3>Business</h3>
+        <p class="fit">For busy clinics and salons</p>
+        <p><span class="amt">EGP 3,500</span><span class="per">a month</span></p>
+        <ul class="ticks"><li>Up to 1,000 conversations a month</li><li>Up to 10 calls at the same time</li><li>One calendar for your whole team</li><li>Weekly report of calls and bookings</li></ul>
+        <a class="btn btn-tq" href="#demo" data-plan="Business">Choose Business</a>
+      </article>
+      <article class="plan">
+        <h3>Branches</h3>
+        <p class="fit">For businesses with several locations</p>
+        <p><span class="amt">EGP 7,000</span><span class="per">a month</span></p>
+        <ul class="ticks"><li>Up to 3,000 conversations a month</li><li>A number for each branch, up to 5</li><li>One dashboard for every branch</li><li>Priority support</li></ul>
+        <a class="btn btn-line" href="#demo" data-plan="Branches">Choose Branches</a>
+      </article>
+    </div>
+    <p class="note">Prices and plan limits are samples for this project.</p>
+  </div>
+</section>
+
+<!-- ===== 9. Demo booking form ===== -->
+<style>
+.demo{background:var(--tint)}
+.form,.done{background:var(--bg);border-radius:28px;padding:clamp(22px,3.5vw,40px)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+.full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.field label,.field legend{display:block;font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.opt{font-weight:400;color:var(--soft)}
+.field input,.field select,.field textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--edge);border-radius:14px;background:var(--bg);color:var(--ink);font:16px/1.4 var(--font)}
+.field textarea{resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--link)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{position:relative}
+.pill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--edge);border-radius:999px;font-weight:500}
+.pill input:hover + span{border-color:var(--link)}
+.pill input:checked + span{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill input:focus-visible + span{outline:3px solid var(--tq);outline-offset:2px}
+.form-end{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:6px}
+.hint{font-size:14px;color:var(--soft)}
+.done h3{font-size:28px;margin-bottom:10px}
+.done p{margin-bottom:10px;max-width:52ch}
+.done .btn{margin-top:14px}
+@media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band demo" id="demo">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>Book a demo</h2>
+      <p>Leave your details and we’ll call you to pick a time. In the demo, you’ll hear Assistly answer the kind of questions your own customers ask.</p>
+    </div>
+    <div>
+      <form class="form" id="demo-form">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" required></div>
+        <div class="field"><label for="f-phone">Phone or WhatsApp number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01X XXXX XXXX" required></div>
+        <div class="field"><label for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2" placeholder="Cairo, Giza, Alexandria"></div>
+        <fieldset class="field full">
+          <legend>Type of business</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="type" id="t-clinic" value="Clinic" required><span>Clinic</span></label>
+            <label class="pill"><input type="radio" name="type" id="t-salon" value="Salon"><span>Salon</span></label>
+            <label class="pill"><input type="radio" name="type" id="t-rest" value="Restaurant"><span>Restaurant</span></label>
+            <label class="pill"><input type="radio" name="type" id="t-gym" value="Gym"><span>Gym</span></label>
+            <label class="pill"><input type="radio" name="type" id="t-estate" value="Real estate"><span>Real estate</span></label>
+            <label class="pill"><input type="radio" name="type" id="t-other" value="Other"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="f-plan">Plan</label>
+          <select id="f-plan" name="plan"><option>Not sure yet</option><option>Starter</option><option>Business</option><option>Branches</option></select>
+        </div>
+        <fieldset class="field">
+          <legend>Demo language</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="lang" id="l-ar" value="Arabic" checked><span>Arabic</span></label>
+            <label class="pill"><input type="radio" name="lang" id="l-en" value="English"><span>English</span></label>
+          </div>
+        </fieldset>
+        <div class="field full"><label for="f-notes">Anything we should know? <span class="opt">Optional</span></label><textarea id="f-notes" name="notes" rows="3" placeholder="For example: most of our calls come on Saturday mornings"></textarea></div>
+        <div class="full form-end">
+          <button class="btn btn-blue" type="submit">Book my demo</button>
+          <p class="hint">We’ll only use your number to arrange the demo.</p>
+        </div>
+      </form>
+      <div class="done" id="done" role="status" tabindex="-1" hidden>
+        <h3>Demo booked</h3>
+        <p id="done-text"></p>
+        <p class="hint">This site is a project prototype, so your details weren’t sent anywhere.</p>
+        <button class="btn btn-line" type="button" id="again">Book another demo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. FAQ: four expandable answers ===== -->
+<style>
+.qs details{border-bottom:1.5px solid var(--line)}
+.qs details:first-child{border-top:1.5px solid var(--line)}
+.qs summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:24px 0;font-weight:600;font-size:19px;cursor:pointer;list-style:none}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+";flex:none;font-size:30px;font-weight:400;line-height:1;color:var(--link);transition:transform .2s}
+.qs details[open] summary::after{transform:rotate(45deg)}
+.qs details p{padding:0 0 26px;color:var(--soft);max-width:62ch}
+</style>
+<section class="band" id="faq">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>Questions owners ask</h2>
+      <p>Something else on your mind? Ask us during your demo.</p>
+    </div>
+    <div class="qs">
+      <details open>
+        <summary>Does Assistly really understand Egyptian Arabic?</summary>
+        <p>Yes. It’s built for the way people talk in Egypt, including Arabic mixed with English, and it replies in whichever language the caller uses.</p>
+      </details>
+      <details>
+        <summary>What if a caller asks something Assistly can’t answer?</summary>
+        <p>It takes the caller’s name, number and question, and sends them to you straight away so you can call back.</p>
+      </details>
+      <details>
+        <summary>Do I need a new phone number or equipment?</summary>
+        <p>No. You keep your number and forward calls to Assistly. WhatsApp works through your WhatsApp Business account.</p>
+      </details>
+      <details>
+        <summary>Can I change or cancel my plan?</summary>
+        <p>Yes. Plans are paid monthly, so you can move up, move down or cancel before your next month starts.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== 11. Footer: company details and social links ===== -->
+<style>
+.foot{background:var(--foot);color:#e6e9fb;padding-block:72px 40px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px}
+.foot .logo{--mark:#fff;color:#fff}
+.foot-grid > div > p{color:#b8bfe2;margin-top:14px;max-width:32ch}
+.foot h3{font-size:15px;font-weight:600;color:#959dcc;letter-spacing:0;margin-bottom:14px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.foot a{color:#e6e9fb;text-decoration:none}
+.foot ul a{display:inline-block;padding-block:6px}
+.foot a:hover{text-decoration:underline}
+.foot address{font-style:normal;color:#e6e9fb;line-height:1.9}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#959dcc}
+@media (max-width:900px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot band">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#top">
+        <svg width="32" height="32" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 3h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H13l-6 5v-5H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="var(--mark)"/><circle cx="20.5" cy="11" r="3.4" fill="var(--tq)"/></svg>
+        Assistly
+      </a>
+      <p>An AI receptionist for clinics, salons and shops in Egypt.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <address>Assistly<br>Cairo, Egypt<br>hello@assistly.eg<br>+20 2 2555 0100</address>
+    </div>
+    <div>
+      <h3>Follow us</h3>
+      <ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">WhatsApp</a></li></ul>
+    </div>
+    <div>
+      <h3>On this page</h3>
+      <ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>© 2026 Assistly. Contact details are samples.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<!-- ===== 12. Scripts: replay the chat, pick a plan, handle the demo form ===== -->
+<script>
+{
+  const chat = document.getElementById('chat');
+  document.getElementById('replay').addEventListener('click', () => {
+    chat.classList.remove('play');
+    void chat.offsetWidth;
+    chat.classList.add('play');
+  });
+
+  const plan = document.getElementById('f-plan');
+  document.querySelectorAll('[data-plan]').forEach(a => {
+    a.addEventListener('click', () => { plan.value = a.dataset.plan; });
+  });
+
+  const form = document.getElementById('demo-form');
+  const done = document.getElementById('done');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim().split(/\s+/)[0];
+    const phone = document.getElementById('f-phone').value.trim();
+    document.getElementById('done-text').textContent =
+      `Thanks, ${name}. We’ll call ${phone} to pick a time for your demo.`;
+    form.reset();
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+  document.getElementById('again').addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    document.getElementById('f-name').focus();
+  });
+}
+</script>
+</body>
+</html>

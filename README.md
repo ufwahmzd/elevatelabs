@@ -20,9 +20,9 @@ js/data.js                 services and process steps used on several pages
 js/motion.js               scroll reveals, counters, hover effects
 js/pixels.js               pixel heat-band animation (any <canvas class="pixels">)
 img/classcollect/          ClassCollect screenshots (fictional demo data)
-img/assistly/              Assistly screenshots (fictional demo data)
+img/assistly/              Assistly website screenshots (sample content)
 projects/classcollect/     ClassCollect source code (project one)
-projects/assistly/         Assistly source code (project two)
+demo/assistly/             Assistly website (project two), published as a live demo
 ```
 
 The website is plain HTML and CSS with no build step: open `index.html` in a
@@ -31,14 +31,14 @@ browser to try it.
 **Live site:** https://ufwahmzd.github.io/elevatelabs/
 
 Every push to `main` deploys the website to GitHub Pages
-(`.github/workflows/pages.yml`). Only the page files, `css/`, `js/`, `img/` and `work/` are published; the project source code in `projects/` is not.
+(`.github/workflows/pages.yml`). Only the page files, `css/`, `js/`, `img/`, `work/` and `demo/` are published; the project source code in `projects/` is not.
 
 ## Projects
 
 | # | Project | What it is | Links |
 | --- | --- | --- | --- |
 | 1 | **ClassCollect** | Management platform for training centers in Egypt: students, courses, attendance, payments, installments, InstaPay, student and instructor portals, Arabic and English. React + TypeScript + Supabase. | [Live demo](https://ufwahmzd.github.io/Classcollect/) · [Case study](work/classcollect.html) · [Source](projects/classcollect/) |
-| 2 | **Assistly** | AI receptionist for clinics, salons and shops in Egypt: answers calls, WhatsApp and web chat in Egyptian Arabic and English, books into the real calendar, takes messages, transfers emergencies. Customer dashboard and a back office with VAT-aware revenue. Node.js + Express + SQLite. | [Case study](work/assistly.html) · [Source](projects/assistly/) |
+| 2 | **Assistly** | Website for an AI receptionist that answers calls and WhatsApp for clinics, salons and shops in Egypt. English and Egyptian Arabic, light and dark mode, animated sample chat, plans and a demo booking form. One HTML file, no framework. | [Live site](https://ufwahmzd.github.io/elevatelabs/demo/assistly/) · [Case study](work/assistly.html) · [Source](demo/assistly/index.html) |
 
 To run ClassCollect locally:
 
@@ -53,16 +53,9 @@ the full feature list, Supabase setup and deployment. Its GitHub Actions
 workflow (`projects/classcollect/.github/`) only runs from the ClassCollect
 repository itself, not from here.
 
-To run Assistly locally (Node.js 22.13 or newer):
-
-```bash
-cd projects/assistly
-npm install
-npm start        # http://localhost:3000
-```
-
-It creates a sample clinic to log into (`demo@assistly.local` / `demo12345`). See
-[`projects/assistly/README.md`](projects/assistly/README.md) for the full feature list.
+The Assistly website is a single static page: open `demo/assistly/index.html`
+in a browser. Unlike the other projects it is published with the site, at
+`/demo/assistly/`.
 
 ## Adding the next project
 
