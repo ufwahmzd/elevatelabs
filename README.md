@@ -19,6 +19,7 @@ js/layout.js               shared header and footer for every page
 js/data.js                 services and process steps used on several pages
 js/motion.js               scroll reveals, counters, hover effects
 js/pixels.js               pixel heat-band animation (any <canvas class="pixels">)
+js/glass.js                fluted-glass light effect (any <canvas class="glass">)
 img/classcollect/          ClassCollect screenshots (fictional demo data)
 img/assistly/              Assistly website screenshots (sample content)
 projects/classcollect/     ClassCollect source code (project one)

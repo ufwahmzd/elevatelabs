@@ -33,7 +33,7 @@
       ".head",
       ".grid > *", ".bento > *", ".stats > div", ".steps > li", ".faq > details",
       ".split > *", ".pair > *", ".meta > div", ".rows > div",
-      ".cta-band", ".reach > li", "form.brief", ".gallery", "footer.site .cols > *",
+      ".cta-band", ".glass-card", ".reach > li", "form.brief", ".gallery", "footer.site .cols > *",
     ];
     const io = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
