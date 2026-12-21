@@ -270,9 +270,19 @@ a.media:hover .cap{transform:translateY(-6px)}
 
 /* ── pixel heat band (js/pixels.js) ── */
 canvas.pixels{display:block;width:100%;pointer-events:none}
-.hero-pixels{height:clamp(220px,30vw,400px);margin-top:clamp(28px,5vw,56px)}
-.showcase.pulled{margin-top:calc(-1 * clamp(70px,10vw,150px));position:relative;z-index:1}
-.hero:has(.hero-pixels)::before{display:none}
+/* hero: the band runs behind the headline */
+.hero:has(.hero-stage){padding-top:0}
+.hero:has(.hero-stage)::before{display:none}
+.hero-stage{position:relative;isolation:isolate;padding-top:clamp(56px,9vw,128px);padding-bottom:clamp(90px,13vw,190px)}
+.hero-stage canvas.hero-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero-stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(52% 50% at 50% 50%,rgba(0,0,0,.78),rgba(0,0,0,.45) 60%,transparent 88%)}
+.hero-stage h1{text-shadow:0 2px 24px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6)}
+.hero-stage .lead{color:#e2e2e2;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-stage .muted{color:#cfcfcf}
+.hero-stage .pill{background:rgba(15,15,15,.85)}
+.hero-stage .btn:not(.primary){background:rgba(26,26,26,.9)}
+.showcase.pulled{margin-top:calc(-1 * clamp(60px,9vw,130px));position:relative;z-index:1}
 canvas.pixels.thin{height:clamp(110px,14vw,170px);margin-bottom:clamp(8px,2vw,24px)}
 .cta-band canvas.pixels.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.55}
 .cta-band:has(canvas.bg)::before{background:radial-gradient(55% 65% at 50% 50%,rgba(0,0,0,.92),rgba(0,0,0,.55) 65%,rgba(0,0,0,.1));inset:0;height:auto;animation:none;z-index:-1}
