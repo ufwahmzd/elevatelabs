@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23fe5101'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
@@ -11,6 +12,16 @@
 <meta name="claude:search" content="Work page of Elevate Labs listing its projects: ClassCollect, a management platform for training centers, and the website for Assistly, an AI receptionist for clinics and salons. Large rounded media cards with screenshots and a card inviting the next client project. Dark design with a bright accent.">
 <meta name="description" content="Projects built by Elevate Labs: ClassCollect and Assistly.">
 <link rel="stylesheet" href="css/site.css?v=dev">
+<link rel="canonical" href="https://www.elevatelabs.space/work">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elevate Labs">
+<meta property="og:title" content="Work · Elevate Labs">
+<meta property="og:description" content="Projects built by Elevate Labs: ClassCollect and Assistly.">
+<meta property="og:url" content="https://www.elevatelabs.space/work">
+<meta property="og:image" content="https://www.elevatelabs.space/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body data-page="work">
 <div id="nav"></div>
@@ -20,7 +31,7 @@
   <div class="wrap">
     <span class="pill"><b>Work</b> Projects we've shipped</span>
     <h1>Built, launched and in use</h1>
-    <p class="lead">Each project opens with a full case study: the problem, what we built, how it's secured and how it performed under load.</p>
+    <p class="lead">Open a case study to see the problem, what we built and how it works. Projects marked Concept are our own designs, not client work.</p>
   </div>
 </section>
 <canvas class="pixels thin" aria-hidden="true" data-width="0.32" data-cell="9"></canvas>
@@ -28,6 +39,7 @@
 
 <section style="padding-top:0">
   <div class="wrap">
+    <h2 class="sr-only">Projects</h2>
     <div class="bento">
       <a class="media b-lg" href="work/classcollect.html">
         <img src="img/classcollect/dashboard.jpg" alt="ClassCollect dashboard" width="2160" height="1350">
@@ -44,13 +56,13 @@
         </div>
       </div>
       <a class="media b-md" href="work/classcollect.html">
-        <img src="img/classcollect/phone-dashboard-ar.jpg" alt="ClassCollect Arabic dashboard on a phone" width="1170" height="2080" loading="lazy">
+        <img src="img/classcollect/phone-dashboard-ar.jpg" alt="ClassCollect Arabic dashboard on a phone" width="1170" height="1992" loading="lazy">
         <div class="cap"><h3>Mobile first</h3><p>Installs like an app</p></div>
       </a>
       <a class="media b-lg" href="work/assistly.html">
         <img src="img/assistly/hero.jpg" alt="Assistly website home page" width="2160" height="1350" loading="lazy">
-        <span class="tag">Project 02 · Live</span>
-        <div class="cap"><h3>Assistly</h3><p>Website for an AI receptionist that answers calls and WhatsApp for clinics and salons in Egypt, in English and Egyptian Arabic.</p></div>
+        <span class="tag">Project 02 · Concept</span>
+        <div class="cap"><h3>Assistly</h3><p>Website concept for an AI receptionist answering calls and WhatsApp for clinics and salons, in English and Egyptian Arabic.</p></div>
       </a>
       <div class="card b-md">
         <div class="chips"><span>Website</span><span>Arabic RTL</span><span>Dark mode</span><span>Accessible</span><span>No framework</span></div>
@@ -58,7 +70,7 @@
         <p>A patient books a check-up on WhatsApp at 3:12 a.m., and nobody at the clinic has to wake up.</p>
         <div class="row" style="margin-top:auto">
           <a class="btn primary" href="work/assistly.html">Case study</a>
-          <a class="btn" href="demo/assistly/" rel="noopener">Live site</a>
+          <a class="btn" href="demo/assistly/" rel="noopener">Open the demo</a>
         </div>
       </div>
       <a class="media b-md" href="work/assistly.html">

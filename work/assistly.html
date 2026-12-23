@@ -3,14 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23fe5101'/%3E%3Cpath d='M8 22h16M11 17l5-6 5 6' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
-<title>Assistly case study</title>
+<title>Assistly website concept · Elevate Labs</title>
 <meta name="claude:search" content="Case study page from Elevate Labs about the Assistly website, a bilingual English and Egyptian Arabic landing page for an AI receptionist that answers calls and WhatsApp for clinics and salons in Egypt. Covers the brief, the Egyptian blue and turquoise palette, the 3 a.m. wall clock and animated sample chat, light and dark mode, the demo form, and accessibility, with a screenshot gallery. Dark design with rounded media cards and a bright accent.">
 <meta name="description" content="How Elevate Labs designed the Assistly website: a bilingual landing page for an AI receptionist that answers calls and WhatsApp in Egyptian Arabic and English.">
 <link rel="stylesheet" href="../css/site.css?v=dev">
+<link rel="canonical" href="https://www.elevatelabs.space/work/assistly">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elevate Labs">
+<meta property="og:title" content="Assistly website concept · Elevate Labs">
+<meta property="og:description" content="How Elevate Labs designed the Assistly website: a bilingual landing page for an AI receptionist that answers calls and WhatsApp in Egyptian Arabic and English.">
+<meta property="og:url" content="https://www.elevatelabs.space/work/assistly">
+<meta property="og:image" content="https://www.elevatelabs.space/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body data-page="work">
 <div id="nav"></div>
@@ -20,14 +31,14 @@
   <div class="hero-stage">
   <canvas class="pixels hero-bg" aria-hidden="true" data-power="0.92"></canvas>
   <div class="wrap">
-    <a class="pill" href="../work.html" style="text-decoration:none"><b>Project 02</b> ← All work</a>
+    <a class="pill" href="../work.html" style="text-decoration:none"><b>Concept</b> ← All work</a>
     <h1 style="max-width:16ch">A website for a receptionist that never sleeps</h1>
-    <p class="lead">Assistly is an AI receptionist that answers calls and WhatsApp for clinics, salons and shops in Egypt. We designed its website around one moment: a patient booking a check-up at 3:12 a.m., in Egyptian Arabic, while the clinic is asleep.</p>
+    <p class="lead">Assistly is a design concept: how we would launch an AI receptionist that answers calls and WhatsApp for clinics, salons and shops in Egypt. We designed its website around one moment: a patient booking a check-up at 3:12 a.m., in Egyptian Arabic, while the clinic is asleep.</p>
     <div class="row">
-      <a class="btn primary" href="../demo/assistly/" rel="noopener">Open live site</a>
+      <a class="btn primary" href="../demo/assistly/" rel="noopener">Open the demo</a>
       <a class="btn" href="https://github.com/ufwahmzd/elevatelabs/blob/main/demo/assistly/index.html" rel="noopener">Source on GitHub</a>
     </div>
-    <p class="muted small" style="margin-top:14px">The live site is a working prototype: the demo form confirms your booking on screen but doesn't send your details anywhere.</p>
+    <p class="hero-note small">Assistly isn't a running service. The website is a working prototype: its form confirms a booking on screen but doesn't send your details anywhere.</p>
   </div>
   </div>
   <div class="wrap">
@@ -44,10 +55,10 @@
 <section style="padding-block:24px 0">
   <div class="wrap">
     <dl class="meta" style="margin-top:0">
-      <div><dt>Client</dt><dd>Assistly, AI receptionist startup, Egypt</dd></div>
+      <div><dt>For</dt><dd>Clinics, salons and shops</dd></div>
       <div><dt>Type</dt><dd>Marketing website</dd></div>
       <div><dt>Languages</dt><dd>English and Egyptian Arabic</dd></div>
-      <div><dt>Status</dt><dd>Live prototype</dd></div>
+      <div><dt>Status</dt><dd>Concept and working prototype</dd></div>
     </dl>
   </div>
 </section>
@@ -150,10 +161,10 @@
     </div>
   </div>
 </section>
+<p class="wrap muted small" style="margin:-24px auto 32px">The clinic, conversation, prices and contact details on the Assistly site are samples.</p>
 </main>
 
 <div id="foot"></div>
-<p class="wrap muted small" style="margin:-24px auto 32px">The clinic, conversation, prices and contact details on the Assistly site are samples.</p>
 
 <script src="../js/layout.js?v=dev" data-base="../"></script>
 <script src="../js/motion.js?v=dev" defer></script>
@@ -171,7 +182,7 @@
     ["Type", "Alexandria from Google Fonts, for Arabic and Latin"],
     ["Colour", "Design tokens with CSS light-dark(), following the device setting"],
     ["Motion", "CSS animation only, switched off for reduced motion"],
-    ["Hosting", "GitHub Pages, alongside this website"],
+    ["Hosting", "Any static host; this one runs alongside our own website"],
   ];
   document.getElementById("choices").innerHTML = CHOICES.map(([a,b]) => `<div class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
   document.getElementById("stack").innerHTML = STACK.map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");

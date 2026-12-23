@@ -13,7 +13,7 @@ const SERVICES = [
   { id: "assistants", icon: "chat", name: "AI assistants",
     short: "A chatbot or WhatsApp assistant that answers customers from your own documents and prices.",
     get: ["Trained on your FAQs, price lists and policies", "Arabic and English, on WhatsApp or your website", "Hands the chat to a person when it should", "A log of every conversation to improve answers"],
-    for: "Businesses answering the same questions all day: clinics, academies, shops, real estate. See Assistly." },
+    for: "Businesses answering the same questions all day: clinics, academies, shops, real estate." },
   { id: "automation", icon: "flow", name: "Workflow automation",
     short: "Agents that read emails, forms and spreadsheets, then update your systems and send reminders.",
     get: ["Payment and appointment reminders on WhatsApp", "Data copied between forms, sheets and apps", "Daily summaries sent to the owner", "Alerts when something needs a person"],

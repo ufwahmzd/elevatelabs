@@ -9,21 +9,27 @@ English.
 ```
 index.html                 home page
 services.html              services
+centers-en.html            offer for training centers (English)
+centers.html               the same offer in Arabic
 work.html                  all projects
 work/classcollect.html     case study for project one, ClassCollect
 work/assistly.html         case study for project two, Assistly
 process.html               how a project runs, FAQ
 contact.html               WhatsApp, email and project brief form
 css/site.css               shared styles; the colour palette is at the top
+css/centers.css            styles for the two training center pages
 js/layout.js               shared header and footer for every page
 js/data.js                 services and process steps used on several pages
 js/motion.js               scroll reveals, counters, hover effects
 js/pixels.js               pixel heat-band animation (any <canvas class="pixels">)
 js/glass.js                fluted-glass light effect (any <canvas class="glass">)
+img/og.jpg                 picture shown when a link is shared (WhatsApp, Facebook)
 img/classcollect/          ClassCollect screenshots (fictional demo data)
 img/assistly/              Assistly website screenshots (sample content)
 projects/classcollect/     ClassCollect source code (project one)
-demo/assistly/             Assistly website (project two), published as a live demo
+demo/assistly/             Assistly website concept (project two), published as a demo
+robots.txt, sitemap.xml    help Google find the pages; add new pages to sitemap.xml
+vercel.json, .vercelignore Vercel settings: short addresses, and what not to publish
 ```
 
 The website is plain HTML and CSS with no build step: open `index.html` in a
@@ -42,7 +48,7 @@ Every push to `main` also deploys a separate copy to GitHub Pages
 | # | Project | What it is | Links |
 | --- | --- | --- | --- |
 | 1 | **ClassCollect** | Management platform for training centers in Egypt: students, courses, attendance, payments, installments, InstaPay, student and instructor portals, Arabic and English. React + TypeScript + Supabase. | [Live demo](https://ufwahmzd.github.io/Classcollect/) · [Case study](work/classcollect.html) · [Source](projects/classcollect/) |
-| 2 | **Assistly** | Website for an AI receptionist that answers calls and WhatsApp for clinics, salons and shops in Egypt. English and Egyptian Arabic, light and dark mode, animated sample chat, plans and a demo booking form. One HTML file, no framework. | [Live site](https://ufwahmzd.github.io/elevatelabs/demo/assistly/) · [Case study](work/assistly.html) · [Source](demo/assistly/index.html) |
+| 2 | **Assistly** (concept) | Website concept for an AI receptionist that answers calls and WhatsApp for clinics, salons and shops in Egypt. English and Egyptian Arabic, light and dark mode, animated sample chat, plans and a demo booking form. One HTML file, no framework. | [Demo](https://www.elevatelabs.space/demo/assistly) · [Case study](work/assistly.html) · [Source](demo/assistly/index.html) |
 
 To run ClassCollect locally:
 

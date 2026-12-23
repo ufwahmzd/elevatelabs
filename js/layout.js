@@ -8,6 +8,7 @@
   const LINKS = [
     ["home", "index.html", "Home"],
     ["services", "services.html", "Services"],
+    ["centers", "centers-en.html", "Centers"], // Arabic version: centers.html, linked from the switch on that page
     ["work", "work.html", "Work"],
     ["process", "process.html", "Process"],
     ["contact", "contact.html", "Contact"],
@@ -29,9 +30,14 @@
       </div>
     </div></header>`;
     const btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
-    btn.addEventListener("click", () => {
-      const open = menu.classList.toggle("open");
+    const setMenu = open => {
+      menu.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", open);
+    };
+    btn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+    document.addEventListener("click", e => { if (!e.target.closest(".nav")) setMenu(false); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); btn.focus(); }
     });
   }
 
@@ -48,10 +54,10 @@
           <a href="${base}work/assistly.html">Assistly</a></nav>
         <div class="row">
           <a class="btn primary" href="https://wa.me/${WA}" rel="noopener">WhatsApp</a>
-          <a class="btn" href="mailto:ufwahmzd@gmail.com">Email</a>
+          <a class="btn" href="mailto:classcollectorg@gmail.com">Email</a>
         </div>
       </div>
-      <div class="fine"><span>© 2026 Elevate Labs</span><span>+20 109 879 1949 · ufwahmzd@gmail.com</span></div>
+      <div class="fine"><span>© 2026 Elevate Labs</span><span>+20 109 879 1949 · classcollectorg@gmail.com</span></div>
     </div></footer>`;
   }
 }
