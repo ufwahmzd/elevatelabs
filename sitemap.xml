@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.elevatelabs.space/</loc></url>
+  <url><loc>https://www.elevatelabs.space/services</loc></url>
+  <url><loc>https://www.elevatelabs.space/work</loc></url>
+  <url><loc>https://www.elevatelabs.space/work/classcollect</loc></url>
+  <url><loc>https://www.elevatelabs.space/work/assistly</loc></url>
+  <url><loc>https://www.elevatelabs.space/centers-en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elevatelabs.space/centers-en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elevatelabs.space/centers"/>
+  </url>
+  <url><loc>https://www.elevatelabs.space/centers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elevatelabs.space/centers-en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elevatelabs.space/centers"/>
+  </url>
+  <url><loc>https://www.elevatelabs.space/process</loc></url>
+  <url><loc>https://www.elevatelabs.space/contact</loc></url>
+</urlset>
