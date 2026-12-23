@@ -37,8 +37,9 @@ browser to try it.
 
 **Live site:** https://www.elevatelabs.space/
 
-The live site is hosted on Vercel (project `elevate-labs`) and is updated by
-uploading the files there, so pushing to this repository does not change it.
+The live site is hosted on Vercel (project `elevate-labs`) and is built from the
+`main` branch. Until this repository is connected in Vercel (Settings, Git), a push
+does not update it: someone has to start a deployment of `main`.
 
 Every push to `main` also deploys a separate copy to GitHub Pages
 (`.github/workflows/pages.yml`). Only the page files, `css/`, `js/`, `img/`, `work/` and `demo/` are published; the project source code in `projects/` is not.
