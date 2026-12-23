@@ -29,9 +29,12 @@ demo/assistly/             Assistly website (project two), published as a live d
 The website is plain HTML and CSS with no build step: open `index.html` in a
 browser to try it.
 
-**Live site:** https://ufwahmzd.github.io/elevatelabs/
+**Live site:** https://www.elevatelabs.space/
 
-Every push to `main` deploys the website to GitHub Pages
+The live site is hosted on Vercel (project `elevate-labs`) and is updated by
+uploading the files there, so pushing to this repository does not change it.
+
+Every push to `main` also deploys a separate copy to GitHub Pages
 (`.github/workflows/pages.yml`). Only the page files, `css/`, `js/`, `img/`, `work/` and `demo/` are published; the project source code in `projects/` is not.
 
 ## Projects
