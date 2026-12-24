@@ -40,7 +40,7 @@
 <section style="padding-top:0">
   <div class="wrap contact">
     <ul class="reach" id="reach"></ul>
-    <form class="brief" id="brief">
+    <form class="brief ph-no-capture" id="brief">
       <label>Your name (required)<input id="f-name" name="name" autocomplete="name" required pattern=".*\S.*" title="Please enter your name"></label>
       <label>Business (optional)<input id="f-biz" name="business" autocomplete="organization"></label>
       <label class="full">What do you need?
@@ -66,6 +66,7 @@
 
 <div id="foot"></div>
 <script src="js/layout.js?v=dev" data-base=""></script>
+<script src="js/consent.js?v=dev" data-base=""></script>
 <script src="js/motion.js?v=dev" defer></script>
 <script src="js/pixels.js?v=dev" defer></script>
 <script src="js/data.js?v=dev"></script>
@@ -86,6 +87,7 @@
     e.preventDefault();
     const url = `https://wa.me/${WA}?text=${encodeURIComponent(brief())}`;
     note.textContent = "Opening WhatsApp…";
+    window.posthog?.capture?.("brief_sent_to_whatsapp"); // counts it, without any of the details
     const w = window.open(url, "_blank");
     if (w) w.opener = null; else location.href = url;
   });

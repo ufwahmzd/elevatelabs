@@ -68,7 +68,8 @@
           <a class="btn" href="mailto:classcollectorg@gmail.com">Email</a>
         </div>
       </div>
-      <nav class="legal-links" aria-label="${ar ? "الصفحات القانونية" : "Legal"}"${ar ? ' lang="ar" dir="rtl"' : ""}>${LEGAL.map(([h, l, lang]) => `<a href="${base}${h}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ""}>${l}</a>`).join("")}</nav>
+      <nav class="legal-links" aria-label="${ar ? "الصفحات القانونية" : "Legal"}"${ar ? ' lang="ar" dir="rtl"' : ""}>${LEGAL.map(([h, l, lang]) => `<a href="${base}${h}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ""}>${l}</a>`).join("")}
+        <button type="button" data-cookie-settings>${ar ? "إعدادات ملفات الارتباط" : "Cookie settings"}</button></nav>
       <div class="fine"><span>© 2026 Elevate Labs</span><span>+20 109 879 1949 · classcollectorg@gmail.com</span></div>
     </div></footer>`;
   }

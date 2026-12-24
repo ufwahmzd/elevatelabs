@@ -39,7 +39,7 @@
   <div class="wrap"><div class="legal">
     <div class="short"><h2>The short version</h2>
     <ul>
-      <li>This website sets no cookies and has no analytics, ads or trackers.</li>
+      <li>We count visits only if you allow it. Until then this website sets no cookies. There are never any ads.</li>
       <li>We get your details only when you send them to us on WhatsApp or by email.</li>
       <li>We use them to answer you and to do the work you order. We never sell them.</li>
     </ul>
@@ -52,29 +52,37 @@
       <li><b>WhatsApp messages, calls and emails.</b> Your number or email address, the profile name and photo you show, and what you write. We use them to answer you, because you contacted us and asked for a reply.</li>
       <li><b>Client records.</b> Names, contact details, quotes, invoices and payments. We use them to do the work we agreed and to meet our tax and accounting duties.</li>
       <li><b>Visits to this website.</b> Like any website, our host sees your IP address, your browser type, the page you asked for and the time. This is needed to show the page and to keep the site safe. We don’t use it to work out who you are.</li>
+      <li><b>Visitor statistics, only if you allow them.</b> A service called PostHog tells us which pages are opened, which buttons and links are pressed, the site you came from, your browser and device type and your approximate location. It gives your browser a random ID and receives your IP address. It never gets what you type in the project brief form, and we don’t connect it to your name. We use it to see which pages are useful, because you agreed.</li>
       <li><b>The Assistly demo.</b> Its booking form is a prototype. What you type stays in your browser and is gone when you reload or close the page.</li>
     </ul>
     <p>Please don’t send us passwords, bank details, national ID numbers, health information or other people’s details in a first message.</p>
     <h2 id="cookies">Cookies</h2>
-    <p>This website doesn’t set cookies or store anything on your device, and it loads nothing from advertising or analytics companies. Its fonts come from our own site too. That’s why you don’t see a cookie banner.</p>
-    <p>There’s one possible exception. If the site is under attack, our host, Vercel, may check that visitors are real people and remember for about an hour that you passed. This is only for security.</p>
+    <p>When you first visit, we ask if we may count your visit. <b>Until you allow it, nothing is loaded from PostHog and no cookie is set.</b> The site works the same either way.</p>
+    <ul>
+      <li><b>If you allow it:</b> PostHog sets a cookie whose name starts with “ph_” and keeps a few entries in your browser. The cookie lasts up to a year. The Assistly demo isn’t counted.</li>
+      <li><b>Your answer:</b> we keep it in your browser for a year, so we don’t ask on every page. It holds only yes or no and the date.</li>
+      <li><b>To change your mind:</b> press “Cookie settings” at the bottom of any page. If you say no, counting stops and the PostHog cookie is deleted.</li>
+    </ul>
+    <p>If the site is under attack, our host, Vercel, may also check that visitors are real people and remember for about an hour that you passed. This is only for security.</p>
     <p>Sites we link to have their own rules. <b>The ClassCollect demo is a separate app that we run. It uses PostHog, an analytics service, and stores an ID in your browser when you open it.</b> Its <a href="https://ufwahmzd.github.io/Classcollect/#/privacy" rel="noopener">own privacy policy</a> explains this.</p>
-    <p>If we ever add analytics or advertising to this website, we’ll update this page and ask for your permission first.</p>
+    <p>We don’t use advertising cookies. Our fonts come from our own site, so no font company sees your visit.</p>
     <h2>Who else can see it</h2>
     <ul>
       <li><b>WhatsApp (Meta)</b>, when you message us there.</li>
       <li><b>Google</b>, which provides our email.</li>
       <li><b>Vercel</b>, which hosts this website, and <b>GitHub</b>, which hosts the ClassCollect demo and our old web address. They see visits as described above.</li>
+      <li><b>PostHog</b>, only if you allow visitor statistics. It stores them in the European Union.</li>
       <li><b>Authorities</b>, only when the law requires it.</li>
     </ul>
     <p>Each company handles information under its own terms. We don’t sell, rent or swap your information.</p>
     <h2>Storage outside Egypt</h2>
-    <p>These companies may keep information on servers outside Egypt, for example in the United States or Europe. The form asks for your agreement to this before you send anything. If you’d rather not, call us instead.</p>
+    <p>These companies may keep information on servers outside Egypt, for example in the United States or Europe. The form and the statistics question ask for your agreement first. If you’d rather not use the form, call us instead.</p>
     <h2>How long we keep it</h2>
     <ul>
       <li><b>Questions that don’t become a project:</b> deleted within 12 months of the last message.</li>
       <li><b>Client records:</b> kept while we work together, and after that for as long as tax and accounting law requires.</li>
       <li><b>Visit records:</b> kept by our host for a short time under its own policy.</li>
+      <li><b>Visitor statistics:</b> kept by PostHog for up to 2 years.</li>
     </ul>
     <h2>Your rights</h2>
     <p>You can ask us to:</p>
@@ -101,5 +109,6 @@
 
 <div id="foot"></div>
 <script src="js/layout.js?v=dev" data-base=""></script>
+<script src="js/consent.js?v=dev" data-base=""></script>
 </body>
 </html>

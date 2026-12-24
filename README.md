@@ -21,6 +21,7 @@ css/site.css               shared styles; the colour palette is at the top
 css/centers.css            styles for the two training center pages
 css/fonts.css, css/fonts/  Inter, Inter Tight and Alexandria, hosted here (SIL Open Font License)
 js/layout.js               shared header and footer for every page
+js/consent.js              asks before counting visits, then loads PostHog (live address only)
 js/data.js                 services and process steps used on several pages
 js/motion.js               scroll reveals, counters, hover effects
 js/pixels.js               pixel heat-band animation (any <canvas class="pixels">)

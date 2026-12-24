@@ -206,6 +206,18 @@ textarea{min-height:130px;resize:vertical}
 .lang a:hover{color:var(--ink)}
 .lang a[aria-current]{background:var(--ink);color:#000}
 
+/* ── visitor statistics question (js/consent.js) ── */
+.consent{position:fixed;z-index:60;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:560px;margin-inline:auto;padding:20px;border:1px solid #757575;border-radius:var(--radius);background:var(--surface-2);box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.consent h2{font-size:20px;line-height:1.3;letter-spacing:-.01em;margin-bottom:6px}
+.consent p{font-size:15px;color:#d0d0d0}
+.consent a{color:var(--ink);white-space:nowrap}
+.consent .row{margin-top:14px}
+.consent .btn{flex:1 1 110px;padding-inline:12px;background:var(--ink);border-color:var(--ink);color:#000}
+.consent[lang=ar],.consent[lang=ar] :is(h2,.btn){font-family:"Alexandria",Tahoma,sans-serif;letter-spacing:0}
+html.asking{scroll-padding-bottom:280px}
+footer.site .legal-links button{padding:4px 0;border:0;background:none;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
+footer.site .legal-links button:hover{color:var(--ink)}
+
 /* ── privacy and terms pages ── */
 .legal{max-width:76ch}
 .legal h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:48px 0 14px;scroll-margin-top:96px}
