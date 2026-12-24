@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="../css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../css/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=dev">
 <title>Assistly website concept · Elevate Labs</title>
 <meta name="claude:search" content="Case study page from Elevate Labs about the Assistly website, a bilingual English and Egyptian Arabic landing page for an AI receptionist that answers calls and WhatsApp for clinics and salons in Egypt. Covers the brief, the Egyptian blue and turquoise palette, the 3 a.m. wall clock and animated sample chat, light and dark mode, the demo form, and accessibility, with a screenshot gallery. Dark design with rounded media cards and a bright accent.">
 <meta name="description" content="How Elevate Labs designed the Assistly website: a bilingual landing page for an AI receptionist that answers calls and WhatsApp in Egyptian Arabic and English.">
@@ -130,7 +130,7 @@
     <div class="stats">
       <div><b>1</b><span>HTML file: no framework and no build step</span></div>
       <div><b>9 KB</b><span>the whole page, compressed, before the font</span></div>
-      <div><b>34</b><span>lines of JavaScript, for the replay and the form</span></div>
+      <div><b>32</b><span>lines of JavaScript, for the replay and the form</span></div>
       <div><b>2</b><span>colour modes, light and dark, from the same tokens</span></div>
     </div>
   </div>
@@ -179,7 +179,7 @@
   ];
   const STACK = [
     ["Page", "One HTML file with plain CSS and a little JavaScript"],
-    ["Type", "Alexandria from Google Fonts, for Arabic and Latin"],
+    ["Type", "Alexandria, an open-licence font for Arabic and Latin"],
     ["Colour", "Design tokens with CSS light-dark(), following the device setting"],
     ["Motion", "CSS animation only, switched off for reduced motion"],
     ["Hosting", "Any static host; this one runs alongside our own website"],

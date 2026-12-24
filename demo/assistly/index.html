@@ -6,9 +6,9 @@
 <title>Assistly website</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="A one-page website for Assistly, an AI receptionist that answers phone calls and WhatsApp for small businesses. It opens on a deep blue band with a bilingual English and Arabic headline, a large wall clock showing 3:12 and a sample chat that plays out as a booking. Below are features, a four-step timeline, three monthly plans, a demo booking form with pill options, an FAQ and a footer. A startup landing page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../../css/fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../css/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=dev">
 <style>
 /* ===== 1. Design tokens: Egyptian blue, faience turquoise, ink. Alexandria covers Arabic and Latin ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fdfdff,#0c1030);--ink:light-dark(#151a3d,#eceefb);--soft:light-dark(#4b5275,#aeb5d6);--line:light-dark(#dde1f0,#262d5e);--edge:light-dark(#858db3,#4a5390);--tint:light-dark(#eef0fb,#121845);--blue:light-dark(#2338a8,#1b2b8c);--deep:light-dark(#121e78,#0a1150);--link:light-dark(#2338a8,#9aa8ff);--tq:#33c2b0;--on-tq:#0b1b2b;--foot:light-dark(#151a3d,#070a22);--font:"Alexandria","Segoe UI",Tahoma,sans-serif}
@@ -30,6 +30,13 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--tq);outline-offset:3p
 </style>
 </head>
 <body>
+
+<!-- ===== Concept notice ===== -->
+<aside class="concept" aria-label="About this demo">Design concept by Elevate Labs. Assistly isn’t a real service, and its prices and contact details are samples. <a href="../../work/assistly.html">About this project</a></aside>
+<style>
+.concept{margin:0;padding:12px max(5vw,16px);background:#151a3d;color:#fff;font-size:15px;line-height:1.5;text-align:center}
+.concept a{color:#fff;font-weight:600}
+</style>
 
 <!-- ===== 4. Navigation bar ===== -->
 <style>
@@ -336,7 +343,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
         <div class="field full"><label for="f-notes">Anything we should know? <span class="opt">Optional</span></label><textarea id="f-notes" name="notes" rows="3" placeholder="For example: most of our calls come on Saturday mornings"></textarea></div>
         <div class="full form-end">
           <button class="btn btn-blue" type="submit">Book my demo</button>
-          <p class="hint">We’ll only use your number to arrange the demo.</p>
+          <p class="hint">This form is a prototype. What you type stays on this page and isn’t sent or saved.</p>
         </div>
       </form>
       <div class="done" id="done" role="status" tabindex="-1" hidden>
@@ -414,11 +421,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     </div>
     <div>
       <h3>Contact</h3>
-      <address>Assistly<br>Cairo, Egypt<br>hello@assistly.eg<br>+20 2 2555 0100</address>
+      <address>Assistly<br>Cairo, Egypt<br>hello@assistly.example<br>+20 2 0000 0000</address>
     </div>
     <div>
       <h3>Follow us</h3>
-      <ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">WhatsApp</a></li></ul>
+      <ul><li>Facebook</li><li>Instagram</li><li>LinkedIn</li><li>WhatsApp</li></ul>
     </div>
     <div>
       <h3>On this page</h3>

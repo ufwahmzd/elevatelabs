@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=dev">
 <title>Process · Elevate Labs</title>
 <meta name="claude:search" content="Process page of Elevate Labs explaining how a project runs in four steps: discovery, prototype, build and handover, plus what the client gets and frequently asked questions. Dark design with numbered rounded cards.">
 <meta name="description" content="How an Elevate Labs project runs: discovery, prototype, build and handover.">
@@ -38,7 +38,7 @@
 
 
 <section style="padding-top:0">
-  <div class="wrap"><h2 class="sr-only">The four steps</h2><ol class="steps" id="steps"></ol></div>
+  <div class="wrap"><h2 class="sr-only">The four steps</h2><ol class="steps" id="steps"></ol><p class="small muted" style="margin-top:14px">This is a typical plan. Your written quote sets the real dates, the total price and the payment steps.</p></div>
 </section>
 
 <section style="padding-top:0">
@@ -70,9 +70,10 @@
   document.getElementById("steps").innerHTML = STEPS.map(s => `<li><span class="when">${esc(s.when)}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join("");
   const FAQ = [
     ["How much does a project cost?", "It depends on the scope. After discovery you get one fixed price in EGP, split into payments by milestone, so there are no surprise invoices."],
-    ["Who owns the code?", "You do. The code, the database and the accounts are set up in your name, and you get documentation so another developer could take over."],
+    ["Who owns the code?", "You do, once the work is paid for. The code, the database and the accounts are set up in your name, and you get documentation so another developer could take over."],
     ["Can it work in Arabic?", "Yes. Everything we build works in Arabic with a proper right-to-left layout, and in English."],
     ["What happens after launch?", "We train your team and agree a support plan for fixes, small changes and hosting."],
+    ["Can I cancel, and do I get money back?", "Yes. You pay for the work already done, and we refund anything you paid for work that hasn't started. See Cancellation and refunds at the bottom of this page."],
   ];
   document.getElementById("faq").innerHTML = FAQ.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 }

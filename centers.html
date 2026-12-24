@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="css/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=dev">
 <title>مساعد واتساب للسناتر · Elevate Labs</title>
 <meta name="claude:search" content="Arabic offer page for training centers in Egypt: a WhatsApp assistant that answers questions about courses, prices and times and records provisional bookings, with a sample conversation, two monthly packages with setup fees in EGP, how setup works, limits and common questions. Dark studio design with an orange accent, right to left.">
 <meta name="description" content="مساعد واتساب للسناتر ومراكز التدريب: بيرد على الأسعار والمواعيد ويسجّل الحجز المبدئي.">
@@ -45,6 +45,7 @@ main .steps li::after{right:auto;left:20px}
       <h1>الطالب بيسأل بالليل، والسنتر يرد في وقتها</h1>
       <p class="lead">مساعد واتساب للسناتر ومراكز التدريب. بيجاوب على الكورسات والأسعار والمواعيد بالعامية المصرية والإنجليزية، ويسجّل الحجز المبدئي للاستقبال.</p>
       <div class="row" style="margin-top:28px"><a class="btn primary" href="https://wa.me/201098791949?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D9%86%D8%AA%D8%B1%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D9%88%D9%81%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D8%B3%D9%86%D8%AA%D8%B1%3A%20" rel="noopener">اطلب تجربة</a><a class="btn" href="#prices">الأسعار</a></div>
+      <p class="note">الزراير دي بتفتح واتساب، وبنستخدم اللي بتبعته للرد عليك بس. <a href="privacy-ar.html">سياسة الخصوصية</a></p>
     </div>
     <div>
       <div class="chat" role="group" aria-label="محادثة مثال على واتساب">
@@ -91,7 +92,8 @@ main .steps li::after{right:auto;left:20px}
         <a class="btn" href="https://wa.me/201098791949?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D8%B3%D9%86%D8%AA%D8%B1%3A%20" rel="noopener">اسأل عن الباقة الكاملة</a>
       </div>
     </div>
-    <p class="founding"><b class="hl">أول 3 سناتر:</b> نص رسوم التأسيس، مقابل إننا ننشر النتايج باسم السنتر بعد موافقتكم.</p>
+    <p class="terms-note">قبل ما توافق على أي حاجة، بيوصلك عرض سعر مكتوب بالإجمالي كله، شامل أي ضرايب وأي رسوم لرسايل واتساب. <a href="terms-ar.html#refunds">الإلغاء والاسترداد</a></p>
+    <p class="founding"><b class="hl">أول 3 سناتر:</b> نص رسوم التأسيس، مقابل إننا ننشر النتايج باسم السنتر بعد موافقتكم المكتوبة.</p>
   </div>
 </section>
 
@@ -126,7 +128,7 @@ main .steps li::after{right:auto;left:20px}
       <details open><summary>ممكن يغلط؟</summary><p>أيوه، ممكن. عشان كده بيرد من بياناتكم بس، وأي حجز بيفضل مبدئي لحد ما موظف يأكده، والمحادثات كلها قدامكم.</p></details>
       <details><summary>هيرد من رقمنا الحالي؟</summary><p>بنبدأ برقم تجربة. بعدها نحدد مع بعض: رقمكم الحالي لو واتساب يسمح بربطه، أو رقم جديد للمساعد.</p></details>
       <details><summary>بيانات الطلاب بتروح فين؟</summary><p>البيانات ملك السنتر، وبنستخدمها لتشغيل الخدمة بس ومابتتباعش. وبنتفق مكتوب إزاي تبلّغوا الطلاب وأولياء الأمور، وإمتى البيانات تتمسح.</p></details>
-      <details><summary>لو حبينا نوقف؟</summary><p>إشعار 30 يوم من أي طرف، من غير غرامة. رسوم التأسيس مابتترجعش بعد التشغيل.</p></details>
+      <details><summary>لو حبينا نوقف؟</summary><p>إشعار 30 يوم من أي طرف، من غير غرامة. لو لغيت قبل التشغيل، بنرجّع رسوم التأسيس بعد خصم الشغل اللي اتعمل. بعد التشغيل، رسوم التأسيس مابتترجعش. وده مابيقللش من أي حق القانون بيديهولك. <a href="terms-ar.html#refunds">الإلغاء والاسترداد</a></p></details>
     </div>
   </div>
 </section>

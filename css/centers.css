@@ -1,12 +1,6 @@
 /* Shared by centers.html (Arabic) and centers-en.html (English).
    Fonts and sizes that differ per language stay in each page. */
 
-/* language switch */
-.lang{display:inline-flex;gap:4px;padding:4px;margin-bottom:10px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.lang a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px/1 "Inter","Alexandria",Tahoma,sans-serif;color:var(--muted);text-decoration:none}
-.lang a:hover{color:var(--ink)}
-.lang a[aria-current]{background:var(--ink);color:#000}
-
 .open{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
 @media (max-width:900px){.open{grid-template-columns:minmax(0,1fr)}}
 
@@ -26,6 +20,8 @@
 .pack.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.pack .price{font-size:clamp(32px,4.2vw,50px);font-weight:700;line-height:1.35;margin-top:8px}
 .pack ul{margin:14px 0 26px;padding:0;list-style:none;display:grid;gap:10px}.pack li{display:flex;gap:12px}.pack li::before{content:"";flex:none;width:8px;height:8px;margin-top:12px;border-radius:50%;background:currentColor}
 .pack .btn{margin-top:auto}.pack.main .btn{background:#000;color:#fff;border-color:#000}
+.pack.main .btn:focus-visible{outline-color:#000}
+.terms-note{margin-top:14px;font-size:15px;color:var(--muted)}
 .founding{margin-top:16px;border-radius:var(--radius);border:1px dashed var(--accent);padding:20px 24px}
 
 /* questions */

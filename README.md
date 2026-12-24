@@ -16,8 +16,10 @@ work/classcollect.html     case study for project one, ClassCollect
 work/assistly.html         case study for project two, Assistly
 process.html               how a project runs, FAQ
 contact.html               WhatsApp, email and project brief form
+privacy.html, terms.html   privacy policy and terms (Arabic: privacy-ar.html, terms-ar.html)
 css/site.css               shared styles; the colour palette is at the top
 css/centers.css            styles for the two training center pages
+css/fonts.css, css/fonts/  Inter, Inter Tight and Alexandria, hosted here (SIL Open Font License)
 js/layout.js               shared header and footer for every page
 js/data.js                 services and process steps used on several pages
 js/motion.js               scroll reveals, counters, hover effects

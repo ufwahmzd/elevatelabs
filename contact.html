@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="css/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=dev">
 <title>Contact · Elevate Labs</title>
 <meta name="claude:search" content="Contact page of Elevate Labs with WhatsApp, email and GitHub links and a short project brief form that opens WhatsApp with the brief typed in, or copies it. Dark design with rounded cards.">
 <meta name="description" content="Contact Elevate Labs on WhatsApp or email, or send a project brief.">
@@ -31,7 +31,7 @@
   <div class="wrap">
     <span class="pill"><b>Contact</b> WhatsApp or email</span>
     <h1>Tell us what slows you down</h1>
-    <p class="lead">Message us directly, or fill in the brief and send it on WhatsApp in one tap. We reply with a scope, a timeline and a fixed price.</p>
+    <p class="lead">Message us directly, or fill in the brief and send it on WhatsApp in one tap. We reply with the next step, and you get the scope, timeline and fixed price in writing before any work starts.</p>
   </div>
 </section>
 <canvas class="pixels thin" aria-hidden="true" data-width="0.32" data-cell="9"></canvas>
@@ -41,8 +41,8 @@
   <div class="wrap contact">
     <ul class="reach" id="reach"></ul>
     <form class="brief" id="brief">
-      <label>Your name<input id="f-name" name="name" autocomplete="name" required pattern=".*\S.*" title="Please enter your name"></label>
-      <label>Business<input id="f-biz" name="business" autocomplete="organization"></label>
+      <label>Your name (required)<input id="f-name" name="name" autocomplete="name" required pattern=".*\S.*" title="Please enter your name"></label>
+      <label>Business (optional)<input id="f-biz" name="business" autocomplete="organization"></label>
       <label class="full">What do you need?
         <select id="f-type" name="type">
           <option>AI assistant or chatbot</option>
@@ -52,7 +52,11 @@
           <option>Not sure yet</option>
         </select>
       </label>
-      <label class="full">The problem, in a few lines<textarea id="f-msg" name="message" placeholder="We take fees in cash and lose track of who still owes us…"></textarea></label>
+      <label class="full">The problem, in a few lines (optional)<textarea id="f-msg" name="message" placeholder="We take fees in cash and lose track of who still owes us…"></textarea></label>
+      <div class="full form-note">
+        <p>This page doesn't save what you type. <b>Send on WhatsApp</b> passes it to WhatsApp, and we get it when you press send there. We use it only to answer you and prepare a quote. <a href="privacy.html">Privacy policy</a> · <a href="privacy-ar.html" lang="ar" hreflang="ar">سياسة الخصوصية بالعربية</a></p>
+      </div>
+      <label class="full check"><input type="checkbox" id="f-ok" name="consent" required><span>I agree that Elevate Labs may use these details to answer my request, and that WhatsApp and Google (our email) may store them outside Egypt. I can change my mind at any time.</span></label>
       <div class="full row"><button class="btn primary" type="submit">Send on WhatsApp</button><button class="btn" type="button" id="f-copy">Copy instead</button><span class="muted small" id="f-note" role="status"></span></div>
       <div class="out" id="f-out"></div>
     </form>
@@ -69,7 +73,7 @@
 {
   const WA = "201098791949";
   const REACH = [
-    ["wa", "WhatsApp", "+20 109 879 1949", "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Elevate Labs, I'd like to talk about a project.")],
+    ["chat", "WhatsApp", "+20 109 879 1949", "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Elevate Labs, I'd like to talk about a project.")],
     ["mail", "Email", "classcollectorg@gmail.com", "mailto:classcollectorg@gmail.com"],
     ["code", "Past work", "github.com/ufwahmzd", "https://github.com/ufwahmzd"],
   ];
@@ -77,7 +81,7 @@
 
   const form = document.getElementById("brief"), out = document.getElementById("f-out"), note = document.getElementById("f-note");
   const val = id => document.getElementById(id).value.trim();
-  const brief = () => `Project brief for Elevate Labs\nName: ${val("f-name")}\nBusiness: ${val("f-biz") || "-"}\nNeed: ${val("f-type")}\n\n${val("f-msg") || "-"}`;
+  const brief = () => `Project brief for Elevate Labs\nName: ${val("f-name")}\nBusiness: ${val("f-biz") || "-"}\nNeed: ${val("f-type")}\n\n${val("f-msg") || "-"}\n\nI agree to the use of these details to answer my request (privacy policy of 24 Dec 2026).`;
   form.addEventListener("submit", e => {
     e.preventDefault();
     const url = `https://wa.me/${WA}?text=${encodeURIComponent(brief())}`;

@@ -15,4 +15,20 @@
   </url>
   <url><loc>https://www.elevatelabs.space/process</loc></url>
   <url><loc>https://www.elevatelabs.space/contact</loc></url>
+  <url><loc>https://www.elevatelabs.space/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elevatelabs.space/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elevatelabs.space/privacy-ar"/>
+  </url>
+  <url><loc>https://www.elevatelabs.space/privacy-ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elevatelabs.space/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elevatelabs.space/privacy-ar"/>
+  </url>
+  <url><loc>https://www.elevatelabs.space/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elevatelabs.space/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elevatelabs.space/terms-ar"/>
+  </url>
+  <url><loc>https://www.elevatelabs.space/terms-ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.elevatelabs.space/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.elevatelabs.space/terms-ar"/>
+  </url>
 </urlset>
