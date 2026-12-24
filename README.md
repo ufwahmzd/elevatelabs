@@ -31,6 +31,7 @@ img/classcollect/          ClassCollect screenshots (fictional demo data)
 img/assistly/              Assistly website screenshots (sample content)
 projects/classcollect/     ClassCollect source code (project one)
 demo/assistly/             Assistly website concept (project two), published as a demo
+video/                     60-second explainer video and its source; not published with the site
 robots.txt, sitemap.xml    help Google find the pages; add new pages to sitemap.xml
 vercel.json, .vercelignore Vercel settings: short addresses, and what not to publish
 ```

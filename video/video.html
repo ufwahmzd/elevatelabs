@@ -1,0 +1,375 @@
+<!doctype html>
+<!-- The 60-second explainer. Every frame is a pure function of time: seek(t) draws second t.
+     Open in a browser to preview (space = play/pause, arrow keys = 1 s). render.mjs turns it into frames. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elevate Labs in 60 seconds</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{--bg:#000;--surface:#0f0f0f;--surface-2:#1a1a1a;--line:#2a2a2a;--ink:#fff;--muted:#a6a6a6;--accent:#fe5101}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font:400 32px/1.45 "Inter",sans-serif;-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;visibility:hidden}
+.abs{position:absolute}
+h1,h2,.big{font-family:"Inter Tight","Inter",sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1}
+.muted{color:var(--muted)}
+.ar{font-family:"Alexandria",sans-serif;direction:rtl;text-align:right}
+canvas.full{position:absolute;inset:0;width:1920px;height:1080px}
+
+/* captions */
+#cap{position:absolute;left:0;right:0;bottom:52px;text-align:center;z-index:40}
+#cap span{display:inline-block;padding:10px 26px 12px;border-radius:16px;background:rgba(0,0,0,.78);font-weight:500;font-size:38px;line-height:1.3;color:#fff}
+#wipe{position:absolute;inset:0;z-index:30}
+
+/* chat */
+.chat{border-radius:32px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.chat .top{display:flex;align-items:center;gap:20px;padding:24px 32px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.chat .av{width:64px;height:64px;border-radius:50%;background:#333;display:grid;place-items:center;font:800 28px "Inter Tight"}
+.chat .top b{display:block;font-size:30px;line-height:1.25}
+.chat .top small{font-size:24px;color:var(--muted)}
+.msg{position:absolute;padding:22px 28px 18px;border-radius:26px;transform-origin:0 100%}
+.msg .ar{font-size:36px;line-height:1.5;font-weight:500}
+.msg .en{font-size:25px;line-height:1.4;margin-top:6px;opacity:.72}
+.msg time{display:block;font-size:21px;opacity:.6;margin-top:6px}
+.msg.in{background:#262626;border-bottom-left-radius:8px}
+.msg.out{background:var(--accent);color:#000;border-bottom-right-radius:8px;transform-origin:100% 100%}
+.msg.out .en,.msg.out time{opacity:.82}
+.dots i{display:inline-block;width:16px;height:16px;border-radius:50%;background:#000;margin-right:10px}
+
+/* services */
+.svc{position:absolute;left:110px;font:800 74px/1 "Inter Tight";letter-spacing:-.022em;white-space:nowrap;transform-origin:0 50%}
+.svc-sub{position:absolute;left:112px;font-size:32px;color:var(--muted);white-space:nowrap}
+#svcbar{position:absolute;left:60px;width:10px;height:74px;border-radius:5px;background:var(--accent)}
+.vis{position:absolute;left:850px;top:110px;width:970px;height:770px}
+.panel{position:absolute;border-radius:26px;background:var(--surface);border:1px solid var(--line)}
+.panel h3{font:700 28px/1.2 "Inter";letter-spacing:-.01em}
+.frame{position:absolute;border-radius:22px;overflow:hidden;border:1px solid #333;background:#fff;box-shadow:0 40px 120px -30px rgba(254,81,1,.35)}
+.frame .bar{height:44px;background:#1a1a1a;display:flex;align-items:center;gap:9px;padding-left:18px}
+.frame .bar i{width:13px;height:13px;border-radius:50%;background:#3a3a3a}
+.frame .view{position:relative;overflow:hidden}
+.frame img{position:absolute;left:0;top:0;transform-origin:0 0}
+.phone{position:absolute;border:10px solid #000;outline:2px solid #333;border-radius:44px;overflow:hidden;background:#000;box-shadow:0 40px 80px -10px rgba(0,0,0,.8)}
+.phone img{display:block;width:100%}
+.demo{position:absolute;font-size:24px;color:var(--muted)}
+.trow{position:absolute;left:0;right:0;height:78px;display:grid;grid-template-columns:260px 200px 200px 1fr;align-items:center;padding:0 34px;border-top:1px solid var(--line);font-size:29px}
+.trow.head{color:var(--muted);font-size:24px;border:0;height:62px}
+.stat{position:relative;height:40px}
+.stat span{position:absolute;left:0;top:0;line-height:40px;white-space:nowrap}
+.field{height:52px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);padding:0 18px;line-height:50px;font-size:27px;margin-top:12px;overflow:hidden;white-space:nowrap}
+.barrow{position:absolute;left:44px;right:44px;height:92px}
+.barrow .n{font-size:28px;line-height:1.2}
+.barrow .track{position:absolute;left:0;top:44px;height:34px;border-radius:0 6px 6px 0}
+.barrow .v{position:absolute;top:40px;font:700 30px/42px "Inter";white-space:nowrap}
+
+/* targets */
+.who{position:absolute;font:800 180px/1 "Inter Tight";letter-spacing:-.028em;white-space:nowrap;transform-origin:0 0}
+.obj{position:absolute;overflow:hidden;box-shadow:0 40px 90px -10px #000}
+.kv{display:flex;justify-content:space-between;align-items:center;font-size:42px;padding:30px 0;border-top:1px solid #d8d3cb}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · the missed message -->
+  <div class="scene" id="s-night">
+    <div class="abs" id="dawn" style="inset:0;background:radial-gradient(1500px 620px at 24% 108%,rgba(254,81,1,.62),rgba(254,81,1,.16) 55%,transparent 75%)"></div>
+    <div class="abs big" id="clock" style="left:104px;top:330px;font-size:268px;letter-spacing:-.04em;white-space:nowrap"><span id="clk">11:40</span><span id="ampm" style="font-size:84px;letter-spacing:-.02em;margin-left:24px">PM</span></div>
+    <div class="abs" id="clockline" style="left:118px;top:660px;font-size:44px;color:var(--muted)"></div>
+    <div class="chat abs" id="chat1" style="left:1060px;top:130px;width:750px;height:730px">
+      <div class="top"><div class="av">Y</div><div><b>Your business</b><small>WhatsApp</small></div></div>
+      <div class="msg in" id="m1" style="left:32px;top:150px;width:660px"><div class="ar">مساء الخير، كورس الإنجليزي بكام؟</div><div class="en">Good evening, how much is the English course?</div><time>11:40 PM</time></div>
+      <div class="abs" id="noans" style="right:36px;top:352px;font-size:32px;color:var(--accent);font-weight:600">No reply</div>
+      <div class="msg in" id="m2" style="left:32px;top:450px;width:560px"><div class="ar">خلاص، حجزت في مكان تاني.</div><div class="en">Never mind, I booked somewhere else.</div><time>8:30 AM</time></div>
+    </div>
+  </div>
+
+  <!-- 2 · who we are -->
+  <div class="scene" id="s-who">
+    <canvas class="full band" id="band1" width="1920" height="1080"></canvas>
+    <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 35%,rgba(0,0,0,.66) 66%,transparent 96%)"></div>
+    <div class="abs" id="brandrow" style="left:110px;top:380px;display:flex;align-items:center;gap:44px;transform-origin:0 0">
+      <svg id="mark" width="190" height="190" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#fe5101"/><g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="mk1" d="M8 22h16"/><path id="mk2" d="M11 17l5-6 5 6"/></g></svg>
+      <div class="big" id="bname" style="font-size:210px;white-space:nowrap">Elevate Labs</div>
+    </div>
+    <div class="abs" id="btag" style="left:118px;top:626px;font-size:52px;color:#e6e6e6">AI and software agency in Egypt</div>
+    <div class="abs big" id="bhead" style="left:104px;top:330px;font-size:176px;line-height:.98"></div>
+  </div>
+
+  <!-- 3 · what we do -->
+  <div class="scene" id="s-svc">
+    <div class="abs" style="inset:0;background:radial-gradient(900px 700px at 74% 46%,rgba(254,81,1,.13),transparent 70%)"></div>
+    <div id="svcbar"></div>
+    <div class="svc" id="v0">AI assistants</div><div class="svc-sub" id="u0">On WhatsApp or your website</div>
+    <div class="svc" id="v1">Automation</div><div class="svc-sub" id="u1">Reminders and data entry</div>
+    <div class="svc" id="v2">Custom web apps</div><div class="svc-sub" id="u2">Customers, staff and payments</div>
+    <div class="svc" id="v3">Dashboards</div><div class="svc-sub" id="u3">Revenue, balances and profit</div>
+
+    <div class="vis" id="x0">
+      <div class="chat abs" style="inset:0">
+        <div class="top"><div class="av" style="background:var(--accent);color:#000">Y</div><div><b>Your business</b><small>WhatsApp, answered by your assistant</small></div></div>
+        <div class="msg in" id="q1" style="left:32px;top:146px;width:660px"><div class="ar">مساء الخير، كورس الإنجليزي بكام؟</div><div class="en">Good evening, how much is the English course?</div><time>11:40 PM</time></div>
+        <div class="msg out dots" id="typing" style="right:32px;top:362px;padding:26px 24px 26px 32px"><i></i><i></i><i></i></div>
+        <div class="msg out" id="a1" style="right:32px;top:362px;width:740px"><div class="ar">أهلاً بيك! كورس المحادثة 2,400 جنيه لـ 8 أسابيع، وممكن على قسطين. تحب أحجزلك مكان مبدئي؟</div><div class="en">Hello! It's 2,400 EGP for 8 weeks, or two installments. Shall I hold you a provisional place?</div><time>11:40 PM</time></div>
+      </div>
+      <div class="demo" style="right:6px;bottom:-44px">Example conversation</div>
+    </div>
+
+    <div class="vis" id="x1">
+      <svg class="abs" width="970" height="770" style="left:0;top:0"><g fill="none" stroke="#3a3a3a" stroke-width="4"><path d="M220 262V330"/><path d="M750 330V262"/></g><circle id="dot1" r="11" fill="#fe5101"/><circle id="dot2" r="11" fill="#fe5101"/></svg>
+      <div class="panel" id="form" style="left:0;top:0;width:440px;height:262px;padding:26px 32px"><h3>New booking form</h3><div class="field" id="f1" style="margin-top:18px"></div><div class="field" id="f2"></div></div>
+      <div class="panel" id="rem" style="right:0;top:0;width:480px;height:262px;padding:26px 32px;background:var(--accent);border:0;color:#000"><h3>WhatsApp reminder</h3><div id="remtxt" style="font-size:31px;line-height:1.4;margin-top:16px"></div></div>
+      <div class="panel" style="left:0;right:0;top:330px;height:440px;overflow:hidden" id="tbl"></div>
+      <div class="demo" style="right:6px;bottom:-44px">Example data</div>
+    </div>
+
+    <div class="vis" id="x2">
+      <div class="frame" id="fr2" style="left:0;top:0;width:900px;height:740px"><div class="bar"><i></i><i></i><i></i></div><div class="view" style="height:696px"><img id="im2" src="../img/classcollect/payments.jpg" width="2160"></div></div>
+      <div class="phone" id="ph2" style="right:-10px;top:200px;width:340px;height:578px"><img src="../img/classcollect/phone-portal.jpg"></div>
+      <div class="demo" style="left:4px;bottom:-44px">ClassCollect, demo data</div>
+    </div>
+
+    <div class="vis" id="x3">
+      <div class="panel" style="inset:0" id="chart"><div class="abs" style="left:44px;top:36px;font:700 36px/1.2 Inter">Profit by course, EGP</div></div>
+      <div class="demo" style="right:6px;bottom:-44px">ClassCollect report, demo data</div>
+    </div>
+  </div>
+
+  <!-- 4 · ClassCollect -->
+  <div class="scene" id="s-cc">
+    <div class="abs" style="inset:0;background:radial-gradient(1100px 800px at 66% 50%,rgba(254,81,1,.2),transparent 70%)"></div>
+    <div class="abs" id="cctxt" style="left:110px;top:300px;width:580px"><div class="big" style="font-size:94px">ClassCollect</div><div style="font-size:38px;line-height:1.4;color:#d6d6d6;margin-top:28px">Our own system<br>for training centers</div><div id="cclang" style="font-size:38px;line-height:1.4;margin-top:20px;color:var(--accent);font-weight:600">English and Arabic</div></div>
+    <div class="frame" id="ccf" style="left:740px;top:120px;width:1090px;height:725px;transform-origin:0 50%"><div class="bar"><i></i><i></i><i></i></div><div class="view" id="ccv" style="height:681px"><img id="ccen" src="../img/classcollect/dashboard.jpg" width="1090"><div class="abs" id="ccarw" style="inset:0;overflow:hidden"><img id="ccar" src="../img/classcollect/dashboard-ar.jpg" width="1090"></div><div class="abs" id="ccline" style="top:0;bottom:0;width:8px;background:var(--accent)"></div></div></div>
+    <div class="demo" style="left:744px;top:872px">Demo data</div>
+  </div>
+
+  <!-- 5 · who it's for -->
+  <div class="scene" id="s-for">
+    <div class="abs big" id="forq" style="left:104px;top:410px;font-size:230px;white-space:nowrap;color:var(--accent)"></div>
+    <div class="abs big" id="fortext" style="left:104px;top:190px;font-size:230px;line-height:1"></div>
+    <div id="wholist" class="abs" style="left:0;top:0;transform-origin:104px 480px">
+      <div class="who" id="w0" style="left:104px;top:80px">Training centers</div>
+      <div class="who" id="w1" style="left:104px;top:280px">Clinics</div>
+      <div class="who" id="w2" style="left:104px;top:480px">Shops</div>
+      <div class="who" id="w3" style="left:104px;top:680px">Real estate offices</div>
+    </div>
+    <!-- notebook -->
+    <div class="obj" id="o0" style="left:890px;top:90px;width:430px;height:560px;border-radius:14px;background:#f4efe4;color:#26324a">
+      <div class="abs" style="inset:0;background:repeating-linear-gradient(transparent 0 53px,#b9cbe0 53px 55px)"></div><div class="abs" style="left:64px;top:0;bottom:0;width:3px;background:#e08a8a"></div>
+      <svg class="abs" width="430" height="560" style="left:0;top:0" id="scrib" fill="none" stroke="#26324a" stroke-width="4" stroke-linecap="round"></svg>
+      <div class="abs" style="left:84px;top:10px;font:600 32px Inter">Payments</div>
+    </div>
+    <!-- group chat -->
+    <div class="obj" id="o1" style="left:1320px;top:140px;width:500px;height:480px;border-radius:30px;background:#1a1a1a;border:1px solid #3a3a3a">
+      <div style="display:flex;align-items:center;gap:18px;padding:24px 28px;background:#262626"><div style="width:60px;height:60px;border-radius:50%;background:#444"></div><b style="font-size:30px">Staff group</b><span id="unread" style="margin-left:auto;background:var(--accent);color:#000;font-weight:700;font-size:26px;border-radius:30px;padding:4px 18px">99+</span></div>
+      <div style="padding:20px 28px;font-size:28px;line-height:1.3" id="grp"><div class="gm">Who paid today?</div><div class="gm">Did Mona confirm?</div><div class="gm">Check the notebook</div><div class="gm">Which one?</div></div>
+    </div>
+    <!-- spreadsheet -->
+    <div class="obj" id="o2" style="left:1010px;top:528px;width:660px;height:370px;border-radius:12px;background:#fff;color:#111"><div style="background:#1d6f42;color:#fff;font:600 27px/54px Inter;padding-left:22px">students_final_v7 (2).xlsx</div><div id="xl" style="display:grid;grid-template-columns:56px repeat(4,1fr);font-size:23px;line-height:44px"></div></div>
+  </div>
+
+  <!-- 6 · how it works + end card -->
+  <div class="scene" id="s-deal">
+    <div class="abs" style="inset:0;background:radial-gradient(1100px 700px at 50% 60%,rgba(254,81,1,.16),transparent 70%)"></div>
+    <div class="abs" id="d0" style="left:150px;top:150px;width:770px;height:700px;border-radius:26px;background:#f6f2ea;color:#111;padding:54px 60px">
+      <div class="big" style="font-size:84px">Your quote</div><div style="font-size:32px;color:#555;margin:14px 0 40px">In writing, before any work starts</div>
+      <div class="kv"><span>Scope</span><b>Agreed</b></div><div class="kv"><span>Timeline</span><b>Agreed</b></div><div class="kv" id="priceRow" style="font-size:54px;border-bottom:1px solid #d8d3cb;position:relative"><span>Total price</span><b id="fixedb" style="background:var(--accent);padding:4px 22px;border-radius:12px">Fixed</b></div>
+    </div>
+    <div class="abs" id="d1" style="left:1000px;top:150px;width:770px;height:700px;border-radius:26px;background:var(--accent);color:#000;padding:54px 60px">
+      <div class="big" style="font-size:84px">You own it</div><div style="font-size:32px;margin:14px 0 40px">Handed over at launch</div>
+      <div class="big own" style="font-size:70px;padding:25px 0;white-space:nowrap">The code</div><div class="big own" style="font-size:70px;padding:25px 0;white-space:nowrap">The data</div><div class="big own" style="font-size:70px;padding:25px 0;white-space:nowrap">The documentation</div>
+    </div>
+  </div>
+  <div class="scene" id="s-end">
+    <canvas class="full band" id="band2" width="1920" height="1080"></canvas>
+    <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 35%,rgba(0,0,0,.66) 66%,transparent 96%)"></div>
+    <div class="abs" id="e-brand" style="left:110px;top:130px;display:flex;align-items:center;gap:26px"><svg width="96" height="96" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#fe5101"/><path d="M8 22h16M11 17l5-6 5 6" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="big" style="font-size:84px">Elevate Labs</div></div>
+    <div class="abs big" id="e-head" style="left:104px;top:320px;font-size:176px;line-height:.98"></div>
+    <div class="abs" id="e-cta" style="left:110px;top:740px;display:flex;gap:28px;align-items:center"><div style="background:var(--accent);color:#000;font-weight:700;font-size:46px;line-height:1;padding:30px 44px 32px;border-radius:60px">elevatelabs.space</div><div style="font-size:42px">WhatsApp +20 109 879 1949</div></div>
+  </div>
+
+  <canvas class="full" id="wipe" width="1920" height="1080"></canvas>
+  <div id="cap"><span></span></div>
+</div>
+
+<script src="build/timing.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const T = Object.fromEntries(TIMING.map(x => [x.id, x]));
+const END = 60;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const pr = (t, a, d) => clamp((t - a) / d);
+const out = x => 1 - (1 - x) ** 4;
+const io = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const back = x => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
+const mix = (a, b, x) => a + (b - a) * x;
+const css = (el, o) => Object.assign(el.style, o);
+/* element enters from (dx,dy) at time a, optionally leaves at time b */
+const enter = (el, t, a, { d = .55, x = 0, y = 40, s = 1, b = 1e9 } = {}) => {
+  const p = out(pr(t, a, d)), q = pr(t, b, .3);
+  css(el, { opacity: clamp(pr(t, a, d * .5)) * (1 - q), transform: `translate(${x * (1 - p)}px,${y * (1 - p)}px) scale(${mix(s, 1, p)})` });
+};
+const pop = (el, t, a) => { const p = pr(t, a, .42); css(el, { opacity: clamp(p * 4), transform: `scale(${p <= 0 ? .5 : mix(.6, 1, back(p))})` }); };
+/* headline split in words that rise one after another */
+function words(el, lines) { el.innerHTML = lines.map(l => `<div style="white-space:nowrap">${l.split(" ").map(w => `<span style="display:inline-block;margin-right:.22em">${w}</span>`).join("")}</div>`).join(""); return [...el.querySelectorAll("span")]; }
+const rise = (spans, t, a, step = .09) => spans.forEach((s, i) => { const p = out(pr(t, a + i * step, .6)); css(s, { opacity: clamp(p * 2.5), transform: `translateY(${(1 - p) * 70}px)` }); });
+
+/* ── cuts: scene boundaries, each covered by a pixel wipe ── */
+const CUT = { who: T.w1.start - .5, svc: T.s1.start - .5, cc: T.c1.start - .45, fr: T.t1.start - .5, deal: T.e1.start - .5, end: T.e2.start - .4 };
+const SCENES = [["s-night", 0, CUT.who], ["s-who", CUT.who, CUT.svc], ["s-svc", CUT.svc, CUT.cc], ["s-cc", CUT.cc, CUT.fr], ["s-for", CUT.fr, CUT.deal], ["s-deal", CUT.deal, CUT.end], ["s-end", CUT.end, 99]];
+
+/* ── the site's pixel heat band (from js/pixels.js), driven by t ── */
+const LEVELS = [[.14, "#1c1c1c"], [.26, "#3a3a3a"], [.40, "#7a2a08"], [.52, "#fe5101"], [.70, "#ff8a3d"], [.88, "#ffd2b0"], [.97, "#ffffff"]];
+const hash = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+const flow = (x, y, t) => Math.sin(x * .09 + t * .7) * .5 + Math.sin(y * .13 - t * .5 + x * .03) * .35 + Math.sin((x + y) * .05 + t * .9) * .3 + Math.sin(x * .021 - y * .04 - t * .3) * .45;
+function band(cv, t, power, shift) {
+  const g = cv.getContext("2d"), c = 20, cols = 96, rows = 54; g.clearRect(0, 0, 1920, 1080);
+  const a = -Math.atan2(rows, cols) * .9 + Math.sin(t * .25) * .04, ca = Math.cos(a), sa = Math.sin(a);
+  const cx = cols * (.62 + shift), cy = rows * (.52 + Math.sin(t * .23) * .06), half = rows * .24, len = Math.hypot(cols, rows) * .8, fl = Math.floor(t * 9);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const dx = x - cx, dy = y - cy, u = dx * ca + dy * sa, v = -dx * sa + dy * ca, n = flow(x, y, t);
+    let e = Math.exp(-(((v + n * half * .35) / half) ** 2)) * Math.exp(-(((u + n * 6) / len) ** 4)) * .98 + n * .06;
+    e = e * power + (hash(x, y, fl) - .5) * .14;
+    if (e < .14) { if (e > .06 && hash(x, y, fl + 7) < (e - .06) * 4) { g.fillStyle = "#1c1c1c"; g.fillRect(x * c, y * c, c - 2, c - 2); } continue; }
+    let col = "#1c1c1c"; for (const [th, k] of LEVELS) if (e >= th) col = k;
+    if (col === "#ffffff" && hash(x, y, fl + 3) < .16) col = "#fe5101"; else if (col === "#ff8a3d" && hash(x, y, fl + 5) < .12) col = "#ffffff";
+    g.fillStyle = col; g.fillRect(x * c, y * c, c - 2, c - 2);
+  }
+}
+/* wipe: a diagonal front of pixels covers the old scene, then uncovers the new one */
+const wctx = $("wipe").getContext("2d");
+function wipe(t) {
+  wctx.clearRect(0, 0, 1920, 1080);
+  for (const c of Object.values(CUT)) {
+    const k = (t - c) / .42; if (k < -1.02 || k > 1.02) continue;
+    const S = 60;
+    for (let y = 0; y < 18; y++) for (let x = 0; x < 32; x++) {
+      const pos = (x + (17 - y)) / 48 * .62 + hash(x, y, 11) * .3;   // 0..0.92
+      const cover = k < 0 ? (1 + k) - pos : pos + .08 - k;            // >0 = covered
+      if (cover <= 0) continue;
+      const r = hash(x, y, 5);
+      wctx.fillStyle = cover < .07 ? "#ffd2b0" : cover < .16 ? "#ff8a3d" : cover < .34 ? "#fe5101" : cover < .46 ? "#7a2a08" : r < .1 ? "#3a1604" : "#0a0a0a";
+      wctx.fillRect(x * S, y * S, S + (cover > .46 ? 0 : -3), S + (cover > .46 ? 0 : -3));
+    }
+  }
+}
+
+/* ── static content built once ── */
+const H1 = words($("bhead"), ["AI that runs", "the busy part of", "your business"]);
+const H2 = words($("fortext"), ["Owners of small", "and growing", "businesses"]);
+const HQ = words($("forq"), ["Who is it for?"]);
+const H3 = words($("e-head"), ["Tell us what", "slows you down"]);
+const ROWS = [["Ahmed", "Sat", "600"], ["Mona", "Sat", "1,200"], ["Karim", "Sun", "900"], ["Nada", "Mon", "600"]];
+$("tbl").innerHTML = `<div class="trow head" style="top:0"><span>Student</span><span>Due</span><span>EGP</span><span>Reminder</span></div>` + ROWS.map((r, i) => `<div class="trow" id="r${i}" style="top:${62 + i * 92}px;height:92px"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span><div class="stat"><span class="muted" id="ra${i}">Waiting</span><span id="rb${i}" style="color:#fff;font-weight:600">Sent <span style="position:static;color:var(--accent)">✓</span></span></div></div>`).join("");
+const PROFIT = [["Web Development Bootcamp", 22200], ["General English B1", 14664], ["Graphic Design Essentials", 12700], ["ICDL Computer Skills", 7800], ["IELTS Preparation", 4929]];
+PROFIT.forEach(([n], i) => $("chart").insertAdjacentHTML("beforeend", `<div class="barrow" style="top:${124 + i * 124}px"><div class="n">${n}</div><div class="track" id="bt${i}" style="background:${i ? "#5a5a5a" : "var(--accent)"}"></div><div class="v" id="bv${i}"></div></div>`));
+$("scrib").innerHTML = Array.from({ length: 8 }, (_, i) => { const y = 92 + i * 55; let d = `M84 ${y}`; const n = 9 + Math.floor(hash(i, 1, 3) * 7); for (let k = 1; k <= n; k++) d += ` q ${6 + hash(i, k, 1) * 6} ${-26 + hash(i, k, 2) * 40} 14 0`; return `<path d="${d}"/>` + (i % 3 == 1 ? `<path d="M80 ${y - 6}h${n * 14 + 10}" stroke="#c0392b"/>` : "") + `<path d="M350 ${y}q8 -26 14 0q8 -20 16 0"/>`; }).join("");
+$("xl").innerHTML = [["", "A", "B", "C", "D"], ["1", "Name", "Paid", "Left", "Notes"], ["2", "Ahmed", "600", "?", "call"], ["3", "Mona", "1,200", "0", ""], ["4", "Karim", "#REF!", "900", "ask Sara"], ["5", "Nada", "600", "600?", ""], ["6", "Seif", "", "", "who?"]].map((r, i) => r.map((c, j) => `<div style="border-right:1px solid #ccc;border-bottom:1px solid #ccc;padding-left:10px;height:45px;${!i || !j ? "background:#eee;color:#666" : ""}${c === "#REF!" ? "color:#c0392b;font-weight:600" : ""}">${c}</div>`).join("")).join("");
+document.querySelectorAll(".gm").forEach(e => css(e, { background: "#2c2c2c", borderRadius: "18px", padding: "13px 20px", marginBottom: "13px", width: "fit-content" }));
+
+const SVC = ["s1", "s2", "s3", "s4"];
+const WHO_AT = [0, .30, .50, .66].map(f => T.t2.start + f * (T.t2.end - T.t2.start));
+const TOOL_AT = [.21, .50, .78].map(f => T.t3.start + f * (T.t3.end - T.t3.start));
+/* moments that get a sound effect; audio.py reads these through render.mjs */
+const CUES = { wipe: Object.values(CUT), msg: [T.p2.start + .2, T.p3.start + 1.55, T.s1.start - .05, T.s1.start + 1.9], tick: [...WHO_AT, ...[0, 1, 2, 3].map(i => T.s2.start + 1.1 + i * .45)], thud: TOOL_AT, end: [T.e2.start] };
+
+function seek(t) {
+  for (const [id, a, b] of SCENES) $(id).style.visibility = t >= a && t < b ? "visible" : "hidden";
+  wipe(t);
+
+  /* captions; left out where the headline already says the same words */
+  const c = TIMING.find(x => t >= x.start - .08 && t < x.end + .22), span = $("cap").firstElementChild;
+  $("cap").style.visibility = c && !["w2","t1","e2"].includes(c.id) ? "visible" : "hidden"; if (c) span.textContent = c.caption;
+
+  if (t < CUT.who) {                                     // 1
+    const m = T.p3.start + 1.05, k = io(pr(t, m, .75)), min = Math.round(mix(23 * 60 + 40, 32 * 60 + 30, k)) % 1440, h = Math.floor(min / 60);
+    $("clk").textContent = `${h % 12 || 12}:${String(min % 60).padStart(2, "0")}`; $("ampm").textContent = h >= 12 ? "PM" : "AM";
+    enter($("clock"), t, -.6); $("dawn").style.opacity = k;
+    const line = $("clockline"); line.textContent = t < T.p3.start ? "1 new message" : k < .5 ? "Nobody answers" : "Customer gone";
+    enter(line, t, t < T.p3.start ? T.p2.start + .3 : k < .5 ? T.p3.start : m + .37, { y: 20, d: .35 });
+    enter($("chat1"), t, .35, { x: 90, y: 0 });
+    pop($("m1"), t, CUES.msg[0]); enter($("noans"), t, T.p3.start + .15, { y: 0, x: 20 }); pop($("m2"), t, CUES.msg[1]);
+  }
+  if (t >= CUT.who && t < CUT.svc) {                     // 2
+    const a = CUT.who + .15, sw = T.w2.start - .28;
+    band($("band1"), t, clamp(.4 + (t - CUT.who) * .5, 0, 1), 0);
+    const q = pr(t, sw, .28);
+    css($("mark"), { transform: `scale(${mix(.4, 1, back(pr(t, a, .6)))})` });
+    css($("mk2"), { transform: `translateY(${(1 - out(pr(t, a + .3, .6))) * 9}px)` });
+    enter($("bname"), t, a + .15, { x: -70, y: 0 }); $("brandrow").style.opacity = 1 - q;
+    enter($("btag"), t, T.w1.start + 1.35, { b: sw });
+    rise(H1, t, T.w2.start - .05, .12);
+  }
+  if (t >= CUT.svc && t < CUT.cc) {                      // 3
+    const at = SVC.map((s, i) => i ? T[s].start - .3 : CUT.svc);
+    let cur = 0; at.forEach((a, i) => { if (t >= a) cur = i; });
+    const m = i => i === 0 && t < at[1] ? 1 : io(pr(t, at[i], .45)) * (i < 3 ? 1 - io(pr(t, at[i + 1], .45)) : 1);
+    let y = 236, barY = 0;
+    for (let i = 0; i < 4; i++) {
+      const k = m(i), v = Math.round(mix(118, 255, k));
+      css($("v" + i), { top: y + "px", color: `rgb(${v},${v},${v})`, transform: `scale(${mix(.8, 1, k)})` });
+      css($("u" + i), { top: y + 92 + "px", opacity: clamp(k * 2 - 1) }); barY += y * k; y += mix(112, 186, k);
+      const x = $("x" + i), a = at[i], b = at[i + 1] ?? 99, p = i ? out(pr(t, a + .12, .5)) : 1, q = pr(t, b, .22);
+      css(x, { visibility: t >= a && t < b + .22 ? "inherit" : "hidden", opacity: (i ? pr(t, a + .12, .3) : 1) * (1 - q), transform: `translateY(${(1 - p) * 60 - q * 40}px)` });
+    }
+    $("svcbar").style.top = barY + "px";
+    if (cur === 0 || t < at[1] + .3) {
+      pop($("q1"), t, CUES.msg[2]); const r = CUES.msg[3];
+      const dt = $("typing"); pop(dt, t, T.s1.start + .75); if (t >= r) dt.style.opacity = 0;
+      [...dt.children].forEach((d, i) => d.style.opacity = .35 + .65 * Math.max(0, Math.sin(t * 9 - i * .9)));
+      pop($("a1"), t, r);
+    }
+    if (cur === 1 || (t >= at[1] && t < at[2] + .3)) {
+      const a = at[1], type = (s, s0, d) => s.slice(0, Math.round(s.length * pr(t, s0, d)));
+      $("f1").textContent = type("Ahmed Samir", a + .25, .45); $("f2").textContent = type("Conversation course", a + .5, .5);
+      const dA = io(pr(t, a + 1.0, .35)); css($("dot1"), { opacity: dA > 0 && dA < 1 ? 1 : 0 }); $("dot1").setAttribute("transform", `translate(220,${mix(262, 330, dA)})`);
+      ROWS.forEach((_, i) => {
+        enter($("r" + i), t, i ? a + .1 : a + 1.3, { y: i ? 0 : -20, d: .35 });
+        const s = pr(t, CUES.tick[4 + i] + .25, .2); $("ra" + i).style.opacity = 1 - s; $("rb" + i).style.opacity = s;
+      });
+      enter($("rem"), t, CUES.tick[4] - .1, { y: 30 });
+      const n = CUES.tick.slice(4).filter(x => t >= x).length - 1, r = ROWS[Math.max(0, n)];
+      $("remtxt").textContent = `Hi ${r[0]}, your ${r[2]} EGP installment is due on ${{ Sat: "Saturday", Sun: "Sunday", Mon: "Monday" }[r[1]]}.`;
+      const dB = n < 0 ? 0 : pr(t, CUES.tick[4 + n], .3); css($("dot2"), { opacity: dB > 0 && dB < 1 ? 1 : 0 }); $("dot2").setAttribute("transform", `translate(750,${mix(330, 262, dB)})`);
+    }
+    if (t >= at[2] && t < at[3] + .3) {
+      const k = io(pr(t, at[2] + .5, 3)); $("im2").style.transform = `translate(${mix(0, -224, k)}px,${mix(0, -58, k)}px) scale(${mix(.5156, .582, k)})`;
+      enter($("ph2"), t, at[2] + .85, { x: 60, y: 120 });
+    }
+    if (t >= at[3]) PROFIT.forEach(([, v], i) => { const k = out(pr(t, at[3] + .35 + i * .1, .9)), w = 690 * v / 22200 * k; $("bt" + i).style.width = w + "px"; css($("bv" + i), { left: w + 18 + "px", opacity: clamp(k * 3) }); $("bv" + i).textContent = Math.round(v * k).toLocaleString("en-US"); });
+  }
+  if (t >= CUT.cc && t < CUT.fr) {                       // 4
+    enter($("cctxt"), t, CUT.cc + .15, { x: -50, y: 0 });
+    const z = mix(1, 1.03, pr(t, CUT.cc, CUT.fr - CUT.cc)); $("ccf").style.transform = `translateX(${(1 - out(pr(t, CUT.cc, .8))) * 120}px) scale(${z})`;
+    const k = io(pr(t, T.c1.start + 1.15, 1.3)); $("ccarw").style.clipPath = `inset(0 0 0 ${(1 - k) * 100}%)`; css($("ccline"), { left: (1 - k) * 1090 - 4 + "px", opacity: k > 0 && k < 1 ? 1 : 0 });
+    enter($("cclang"), t, T.c1.start + 1.15, { y: 20 });
+  }
+  if (t >= CUT.fr && t < CUT.deal) {                     // 5
+    const a = T.t2.start - .3; const o = T.t1.start + 1.0;
+    rise(HQ, t, CUT.fr + .25, .1); $("forq").style.opacity = 1 - pr(t, o - .22, .2); rise(H2, t, o, .13); $("fortext").style.opacity = 1 - pr(t, a - .15, .2);
+    const k = io(pr(t, T.t3.start - .05, .6)); $("wholist").style.transform = `scale(${mix(1, .47, k)})`;
+    WHO_AT.forEach((w, i) => {
+      const e = $("w" + i), next = WHO_AT[i + 1] ?? T.t3.start, on = pr(t, w - .08, .18), hot = on * (1 - pr(t, next - .02, .25));
+      const g = Math.round(mix(60, 255, on)); css(e, { opacity: pr(t, a + i * .06, .3), color: hot > 0 ? `rgb(${Math.round(mix(255, 254, hot))},${Math.round(mix(g, 81, hot))},${Math.round(mix(g, 1, hot))})` : `rgb(${g},${g},${g})`, transform: `translateX(${mix(0, 26, hot)}px)` });
+    });
+    TOOL_AT.forEach((w, i) => { const p = pr(t, w - .12, .4), r = [-7, 5, -3][i]; css($("o" + i), { opacity: clamp(p * 5), transform: `translateY(${(1 - out(p)) * -160}px) rotate(${mix(r * 2.5, r, out(p))}deg) scale(${mix(1.25, 1, out(p))})` }); });
+  }
+  if (t >= CUT.deal && t < CUT.end) {                    // 6
+    enter($("d0"), t, CUT.deal + .1, { y: 90 }); pop($("fixedb"), t, T.e1.start + .75);
+    const b = T.e1.start + 1.85; enter($("d1"), t, b, { y: 90 }); document.querySelectorAll(".own").forEach((e, i) => enter(e, t, b + .3 + i * .18, { x: -40, y: 0 }));
+  }
+  if (t >= CUT.end) {
+    band($("band2"), t, 1, .04); enter($("e-brand"), t, CUT.end + .15, { y: 30 }); rise(H3, t, T.e2.start + 1.05, .13); enter($("e-cta"), t, T.e2.end - .1, { y: 40 });
+  }
+}
+
+/* preview in a normal browser */
+if (!navigator.webdriver) {
+  const fit = () => css($("stage"), { transform: `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`, transformOrigin: "0 0" }); fit(); addEventListener("resize", fit);
+  const au = new Audio("build/mix.wav"); const loop = () => { seek(au.currentTime); requestAnimationFrame(loop); }; loop();
+  addEventListener("keydown", e => { if (e.key === " ") au.paused ? au.play() : au.pause(); if (e.key === "ArrowRight") au.currentTime += 1; if (e.key === "ArrowLeft") au.currentTime -= 1; });
+}
+</script>
+</body>
+</html>

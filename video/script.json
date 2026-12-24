@@ -1,0 +1,82 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "lines": [
+    {
+      "id": "p1",
+      "text": "It's eleven forty at night.",
+      "caption": "It's 11:40 at night.",
+      "gap": 0.35
+    },
+    {
+      "id": "p2",
+      "text": "A customer asks for your price on WhatsApp.",
+      "gap": 0.55
+    },
+    {
+      "id": "p3",
+      "text": "Nobody answers. By morning, they've booked somewhere else.",
+      "gap": 1.2
+    },
+    {
+      "id": "w1",
+      "text": "We're Elevate Labs, an AI and software agency in Egypt.",
+      "gap": 0.3
+    },
+    {
+      "id": "w2",
+      "text": "We build AI that runs the busy part of your business.",
+      "gap": 1.1
+    },
+    {
+      "id": "s1",
+      "text": "AI assistants answer your customers on WhatsApp, in Arabic and English.",
+      "gap": 0.9
+    },
+    {
+      "id": "s2",
+      "text": "Automations send the reminders, and do the data entry.",
+      "gap": 0.8
+    },
+    {
+      "id": "s3",
+      "text": "Custom web apps put customers, staff and payments in one place.",
+      "gap": 0.7
+    },
+    {
+      "id": "s4",
+      "text": "And dashboards show you what's making money.",
+      "gap": 1.0
+    },
+    {
+      "id": "c1",
+      "text": "Like ClassCollect, our own system for training centers.",
+      "gap": 1.1
+    },
+    {
+      "id": "t1",
+      "text": "Who is it for? Owners of small and growing businesses.",
+      "gap": 0.4
+    },
+    {
+      "id": "t2",
+      "text": "Training centers, clinics, shops, and real estate offices,",
+      "gap": 0.1
+    },
+    {
+      "id": "t3",
+      "text": "still running on notebooks, WhatsApp groups and Excel.",
+      "gap": 1.1
+    },
+    {
+      "id": "e1",
+      "text": "You get a fixed price in writing, and you own everything we build.",
+      "gap": 0.9
+    },
+    {
+      "id": "e2",
+      "text": "Elevate Labs. Tell us what slows you down.",
+      "gap": 0
+    }
+  ]
+}
