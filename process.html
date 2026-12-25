@@ -70,7 +70,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("steps").innerHTML = STEPS.map(s => `<li><span class="when">${esc(s.when)}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join("");
   const FAQ = [
-    ["How much does a project cost?", "It depends on the scope. After discovery you get one fixed price in EGP, split into payments by milestone, so there are no surprise invoices."],
+    ["How much does a project cost?", "Starting prices for each service are on the Services page. The final price depends on the scope. After discovery you get one fixed price in EGP, split into payments by milestone, so there are no surprise invoices."],
     ["Who owns the code?", "You do, once the work is paid for. The code, the database and the accounts are set up in your name, and you get documentation so another developer could take over."],
     ["Can it work in Arabic?", "Yes. Everything we build works in Arabic with a proper right-to-left layout, and in English."],
     ["What happens after launch?", "We train your team and agree a support plan for fixes, small changes and hosting."],

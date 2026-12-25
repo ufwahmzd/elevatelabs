@@ -39,6 +39,7 @@
 
 <section style="padding-top:0">
   <div class="wrap" id="list"></div>
+  <div class="wrap"><p class="small muted" style="margin-top:28px">These are starting prices. Your written quote gives the exact total before any work starts, including any taxes and any charges from other companies, such as WhatsApp message fees. You can stop a monthly plan with 30 days' notice. <a href="terms.html#refunds">Cancellation and refunds</a></p></div>
 </section>
 
 <section style="padding-top:0">
@@ -86,13 +87,23 @@
         <h2>${esc(s.name)}</h2>
         <p class="lead" style="font-size:17px">${esc(s.short)}</p>
         <ul>${s.get.map(g => `<li>${esc(g)}</li>`).join("")}</ul>
-        <p class="small muted" style="margin-top:18px"><b style="color:var(--ink)">Good for:</b> ${esc(s.for)}</p>
+        <dl class="cost">
+          <div><dt>${esc(s.price.setupLabel)}</dt><dd><small>from</small> ${esc(s.price.setup)} <small>EGP</small></dd></div>
+          <div><dt>${esc(s.price.monthLabel)}</dt><dd><small>from</small> ${esc(s.price.month)} <small>EGP</small></dd></div>
+        </dl>
+        <p class="small muted" style="margin-top:12px"><b style="color:var(--ink)">Monthly covers:</b> ${esc(s.price.covers)}</p>
+        <p class="small muted" style="margin-top:10px"><b style="color:var(--ink)">Good for:</b> ${esc(s.for)}</p>
       </div>
       ${MOCK[s.id] || `<figure class="shot"><img src="img/classcollect/${PIC[s.id][0]}.jpg" alt="${PIC[s.id][1]}" loading="${i < 3 ? "eager" : "lazy"}" width="2160" height="1350"><figcaption>From ClassCollect, our first project</figcaption></figure>`}
     </div>`).join("");
 }
 </script>
 <style>
+.cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.cost div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.cost dt{color:var(--muted);font-size:14px;line-height:1.4}
+.cost dd{margin:0;font-size:26px;font-weight:700;line-height:1.2}
+.cost dd small{font-size:14px;font-weight:500;color:var(--muted)}
 .mock .chat{padding:18px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(80% 60% at 80% 0%,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent),var(--surface)}
 .chat-top{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .chat-top .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14px}
