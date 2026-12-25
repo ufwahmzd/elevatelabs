@@ -65,12 +65,12 @@
           <a href="${base}work/assistly.html">Assistly</a></nav>
         <div class="row">
           <a class="btn primary" href="https://wa.me/${WA}" rel="noopener">WhatsApp</a>
-          <a class="btn" href="mailto:classcollectorg@gmail.com">Email</a>
+          <a class="btn" href="mailto:support@elevatelabs.space">Email</a>
         </div>
       </div>
       <nav class="legal-links" aria-label="${ar ? "الصفحات القانونية" : "Legal"}"${ar ? ' lang="ar" dir="rtl"' : ""}>${LEGAL.map(([h, l, lang]) => `<a href="${base}${h}"${lang ? ` lang="${lang}" hreflang="${lang}"` : ""}>${l}</a>`).join("")}
         <button type="button" data-cookie-settings>${ar ? "إعدادات ملفات الارتباط" : "Cookie settings"}</button></nav>
-      <div class="fine"><span>© 2026 Elevate Labs</span><span>+20 109 879 1949 · classcollectorg@gmail.com</span></div>
+      <div class="fine"><span>© 2026 Elevate Labs</span><span>+20 109 879 1949 · support@elevatelabs.space</span></div>
     </div></footer>`;
   }
 }
