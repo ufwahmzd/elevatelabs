@@ -22,7 +22,7 @@ const SERVICES = [
   { id: "apps", icon: "app", name: "Custom web apps and SaaS",
     short: "A secure, bilingual web app with accounts, roles, payments and reports, installable on phones.",
     get: ["Staff, customer and admin views of the same data", "Roles and permissions enforced by the database", "Payments, receipts and installments in EGP", "Works on phones and installs like an app"],
-    price: { setup: "25,000", setupLabel: "one-time build", month: "3,000", monthLabel: "a month, optional support", covers: "Hosting, backups, fixes and small changes." },
+    price: { setup: "25,000", setupLabel: "one-time build, up to 5 screens", month: "3,000", monthLabel: "a month, optional support", covers: "Hosting, backups, fixes and small changes." },
     for: "Businesses running on notebooks, WhatsApp groups and Excel files. See ClassCollect." },
   { id: "dashboards", icon: "chart", name: "Dashboards and reporting",
     short: "Live numbers from your own data: revenue, balances, profitability and the reports your accountant asks for.",
